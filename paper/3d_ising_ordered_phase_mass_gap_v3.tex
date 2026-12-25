@@ -1,11 +1,8 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,microtype,booktabs,array,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,microtype,booktabs,array,enumitem,graphicx}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 \raggedbottom
 \hypersetup{
@@ -15,6 +12,7 @@
 \setlist[enumerate,1]{label=(\roman*)}
 \makeatletter
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{0.7\baselineskip}{0.25\baselineskip}{\normalfont\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}{0.55\baselineskip}{0.2\baselineskip}{\normalfont\bfseries\itshape}}
 \renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{0.7\baselineskip}{-0.5em}{\normalfont\bfseries}}
 \makeatother
 
@@ -22,6 +20,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb R}
@@ -43,6 +43,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -51,29 +52,47 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We consider the nearest-neighbor Ising model on the cubic lattice without a magnetic field, and let the temperature increase to the critical one. We prove that the phase with positive magnetization has a scaling limit. The limit is a relativistic quantum field theory in two space dimensions with one vacuum and a positive mass gap. With the critical normalization of the spins it is unique up to the unit of length and the sign of the field. The phase with negative magnetization gives the same theory with the sign of the field reversed. We also prove asymptotic completeness for it at all energies: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary.
-The estimates are uniform in the lattice spacing. The square of the spontaneous magnetization has the size of the critical pair function at the distance where one sees that the temperature is not critical. The truncated pair function decays exponentially beyond this distance.
-As a consequence the magnetization and the susceptibility of the pure phase are regularly varying functions of $T_c-T$, with the exponents $\Delta/(3-E)$ and $-(3-2\Delta)/(3-E)$, where $\Delta$ and $E$ are the scaling dimensions of the spin and of the energy. Before, this was known up to factors that grow more slowly than every power.
-For completeness the new difficulty is the second phase. A far surface of minus spins changes the state everywhere inside, so the influence of distant spins does not decay for all of their values. We show for each fixed bound on the energy that a state cannot see an event in a bounded region that is rare enough in the vacuum. So it is enough to estimate vacuum probabilities. For the wrong phase in many distant places at once we use two equal copies of the system. Together with our earlier papers this proves completeness for the massive scaling limits of the pure states of the three-dimensional nearest-neighbor Ising model that are constructed there and here: above and below the critical temperature with and without a field, and at the critical temperature with a field.\footnotemark[2]
+Whether the zero-field ordered phases of the nearest-neighbor Ising model on $\Z^3$ have a gapped scaling limit made only of particles as temperature $T$ approaches the critical temperature $T_c$ from below has remained open. Using the energy-response length scale and critical spin normalization, we prove that the plus phase converges without passing to subsequences to a Euclidean-invariant, reflection-positive field with positive mean whose $(2+1)$-dimensional relativistic quantum field theory has one vacuum and a mass gap $m\in(0,\infty)$; the minus phase reverses the field sign. Near $T_c$, we prove exponential decay of plus- and minus-phase truncated pair correlations uniformly at that scale, comparability of the correlation length to it, and regular variation as $T\uparrow T_c$ of the spontaneous magnetization and pure-phase susceptibility. We prove asymptotic completeness at all energies, with a unitary scattering matrix, a particle of mass $m$, and mass accumulation only at multi-particle sums. Together with earlier results for $T>T_c$ at zero field and for nonzero rescaled fields, this proves completeness for the massive scaling limits of all translation-invariant pure states of this model at zero field or nonzero rescaled field.\footnotemark[2]
 \end{abstract}
 
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/LSQHQ.RCZLB}{mathpreprints.org/LSQHQ.RCZLB} and \href{https://github.com/david44hello/paper_3d-ising-ordered-phase-mass-gap/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-24, 15:32 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25605183}{doi:10.5281/zenodo.25605183} (latest \href{https://doi.org/10.5281/zenodo.25605182}{25605182}) \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-ordered-phase-mass-gap/tree/v1}{GitHub v1}
 \item \textbf{2026-12-24, 18:40 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25610277}{doi:10.5281/zenodo.25610277} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-ordered-phase-mass-gap/tree/v2}{GitHub v2}
+\item \textbf{2026-12-25, 10:20 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25626609}{doi:10.5281/zenodo.25626609} \textperiodcentered{} \href{https://github.com/david44hello/paper_3d-ising-ordered-phase-mass-gap/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{Lean formalization forthcoming.}
 \setcounter{footnote}{2}
 
-\section{A gap that survives the limit}\label{sec:intro}
+
+\section{Introduction and main results}\label{sec:intro}
+
+In three dimensions, the nearest-neighbor Ising magnet below the critical temperature $T_c$ admits two translation-invariant pure phases, with positive and negative spontaneous magnetization. In the plus phase without a magnetic field, distant minus spins can flip a large interior region into the minus phase. Whether a mass gap survives as $T\uparrow T_c$, and whether every state of the scaling limit consists purely of particles, have remained open.
+
+We settle both questions through four main results:
 \begin{itemize}[leftmargin=*]
-\item We construct the scaling limit of the three-dimensional Ising model for $T\uparrow T_c$ without a field, in each of the two pure phases, and we show that it has one vacuum and a mass gap.
-\item We prove that each state of this quantum field theory consists of particles, at all energies. There is no small parameter.
-\item We show that the spontaneous magnetization $m$ satisfies $c\,A_N\le m^2\le C\,A_N$, where $A_N$ is the critical pair function at the first distance $N$ at which one sees that $T<T_c$.
-\item We obtain the magnetization and the susceptibility up to a factor that tends to a constant, in terms of the critical theory.
+\item We construct the zero-field scaling limit of the three-dimensional Ising model as $T\uparrow T_c$ in each pure phase, and we prove that it has a unique vacuum and a positive mass gap (Figure~\ref{fig:phase}).
+\item We prove asymptotic completeness at all energies, with no small parameter. Every physical state is a superposition of scattering states of stable particles (Figure~\ref{fig:spectrum}).
+\item We show that the spontaneous magnetization satisfies $c\,A_{N(\beta)}\le m(\beta)^2\le C\,A_{N(\beta)}$, where $A_r$ is the critical pair correlation at radius $r$ and $N(\beta)$ is the first non-critical scale at which the pair correlation departs from its critical value.
+\item We express the spontaneous magnetization and pure-phase susceptibility in terms of critical-theory scales up to factors converging to positive constants, proving regular variation in $T_c-T$.
 \end{itemize}
 
-Consider the nearest-neighbor Ising model on $\Z^3$ with the coupling $\beta>\beta_c$ and without a field. There are two translation invariant pure phases, with positive and with negative magnetization. Let $\langle\,\cdot\,\rangle^+_\beta$ be the state with plus spins at infinity, $m(\beta)=\langle\sigma_0\rangle^+_\beta$ the spontaneous magnetization, and $T_\beta(x,y)=\langle\sigma_x\sigma_y\rangle^+_\beta-m(\beta)^2$. Let $R=R(\beta)$ be the distance at which one sees that the temperature is not critical. It is defined by the response of the energy, see \eqref{limit3:R}, and it tends to infinity for $\beta\downarrow\beta_c$. We use it as the unit of length. Let $S=S(\beta)$ be the size of the sum of the spins in a cube of side $R$ at the \emph{critical} temperature. Precisely $S=R^3/\mathsf b_R$, where $\mathsf b_R$ is the normalization of the critical spin at the scale $R$ (Section~\ref{limit3:unit}). Let
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_phase_diagram.pdf}
+\caption{Massive scaling limits of translation-invariant pure states of the three-dimensional nearest-neighbor Ising model near $(T_c,0)$. \textbf{(a)}~Previous results settled the disordered phase $T>T_c$ \cite{Hot,PartTwo} and every nonzero rescaled field $h\neq 0$ \cite{PartEight}, while the zero-field ordered coexistence ray $T\uparrow T_c$, $h=0^\pm$ remained open (fixed-$T$ decay \cite{DCGR} was non-uniform, and very-low-$T$ spectral gaps \cite{Schor} lay far from $T_c$). \textbf{(b)}~Theorems~\ref{thm:limit}--\ref{thm:main} close this remaining regime: both pure phases converge to the same gapped, asymptotically complete $2+1$-dimensional QFT up to length scale and field sign ($X\leftrightarrow -X$).}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Main theorems}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_mass_spectrum.pdf}
+\caption{Invariant mass spectrum of $M=\sqrt{H^2-|\mathbf{P}|^2}$ for the ordered-phase scaling limit $T\uparrow T_c$, $h=0^\pm$. \textbf{(a)}~Prior to this paper, neither the scaling limit nor a surviving mass gap was proved, leaving the entire mass spectrum open. \textbf{(b)}~Theorems~\ref{thm:limit} and~\ref{thm:main} exclude all states in $(0,m)$, prove that the gap $m>0$ is a particle mass of finite multiplicity, restrict $(m,2m)$ to discrete eigenvalues of finite multiplicity (with bound states open \cite{Caselle}), and establish asymptotic completeness with a unitary $S$-matrix and no singular continuous spectrum.}
+\label{fig:spectrum}
+\end{figure}
+Consider the nearest-neighbor Ising model on $\Z^3$ at inverse temperature $\beta>\beta_c$ without a magnetic field. Let $\langle\,\cdot\,\rangle^+_\beta$ be the infinite-volume state with plus spins at infinity, $m(\beta)=\langle\sigma_0\rangle^+_\beta$ the spontaneous magnetization, and $T_\beta(x,y)=\langle\sigma_x\sigma_y\rangle^+_\beta-m(\beta)^2$ the truncated pair function. We define the length scale $R=R(\beta)$ by the response of the energy in \eqref{limit3:R}; it diverges as $\beta\downarrow\beta_c$ and is comparable to the first non-critical scale $N(\beta)$ via $c\,N(\beta)\le R(\beta)\le C\,N(\beta)$ (Proposition~\ref{limit3:heated}(i)). Taking $R$ as the unit of length, we set $S=R^3/\mathsf b_R$, where $\mathsf b_R$ is the critical spin normalization at scale $R$ (Section~\ref{limit3:unit}), and define the rescaled spin field
 \[
  X_R(f)=S^{-1}\sum_{i\in\Z^3}f(i/R)\,\sigma_i .
 \]
@@ -81,9 +100,10 @@ Consider the nearest-neighbor Ising model on $\Z^3$ with the coupling $\beta>\be
 \begin{theorem}[The limit]\label{thm:limit}
 Let $\beta\downarrow\beta_c$. In the states $\langle\,\cdot\,\rangle^+_\beta$ the fields $X_R$ converge in law, as random tempered distributions, and in all joint moments of the fields smeared with Schwartz functions, to a field $X$ on $\R^3$. Its law is invariant under all motions of space and reflection positive. The relativistic quantum field theory in two space dimensions that belongs to it has a unique vacuum, it has other states, and it has a mass gap in $(0,\infty)$. The mean $\mathsf M$ of $X$ is positive.
 \end{theorem}
-In the minus states the fields converge to $-X$. So up to the unit of length and the sign of the field there is one theory of this kind.
 
-Let $\Delta\in(\frac12,\frac34)$ be the scaling dimension of the spin in the critical theory, and $E\in(1,2.71)$ the one of the energy, that is, the smallest positive dimension of an even field. Let $\chi(\beta)=\sum_xT_\beta(0,x)$ be the susceptibility of the pure phase, and $\xi(\beta)$ its correlation length, $1/\xi=-\lim_k\frac1k\log T_\beta(0,ke_1)$, in lattice steps.
+In the minus phase the rescaled fields converge to $-X$, so up to the unit of length and the sign of the field there is a single theory of this kind.
+
+Let $\Delta\in(\frac12,\frac34)$ be the spin scaling dimension of the critical three-dimensional Ising theory, and let $E\in(1,2.71)$ be the energy scaling dimension, namely the smallest positive scaling dimension of an even field. Write $\chi(\beta)=\sum_xT_\beta(0,x)$ for the pure-phase susceptibility and $\xi(\beta)$ for the correlation length in lattice steps, $1/\xi=-\lim_k\frac1k\log T_\beta(0,ke_1)$.
 
 \begin{theorem}[The pure phase on the lattice]\label{thm:lattice}
 There are $c,C,\hat\chi>0$ such that for $\beta\downarrow\beta_c$, $R=R(\beta)$,
@@ -99,9 +119,10 @@ Here $|x-y|$ is the maximum norm, and $A_r$ is the mean of the critical pair fun
  \frac\Delta{3-E}\qquad\text{and}\qquad-\frac{3-2\Delta}{3-E} .
 \]
 \end{theorem}
-Theorem~\ref{thm:limit} is a part of Theorem~\ref{pure:limit}. Theorem~\ref{thm:lattice} is Theorem~\ref{pure:limit} and Corollary~\ref{pure:numbers}. Corollary~\ref{pure:gap} says that also the transfer operator of an infinite row, that is, of the plane of the sites with a given time, has a gap of at least $c/R$. This is the form in which the gap is needed for the study of particles.
 
-Let $\cH$ be the Hilbert space of the theory of Theorem~\ref{thm:limit}, $\Omega$ its vacuum, and $M$ its mass operator. Its mass gap is denoted by $m$ too. In Theorem~\ref{thm:main} and in the second part of the paper the letter $m$ without an argument is never the magnetization. (Numbers that begin with II belong to \cite{PartTwo}, and those that begin with VIII to \cite{PartEight}.) Let $\cH_{\rm p}$ be the closed span of the eigenvectors of $M$ that are orthogonal to $\Omega$, and $\Gamma(\cH_{\rm p})$ the symmetric Fock space over $\cH_{\rm p}$.
+We derive Theorem~\ref{thm:limit} as part of Theorem~\ref{pure:limit}, and Theorem~\ref{thm:lattice} from Theorem~\ref{pure:limit} together with Corollary~\ref{pure:numbers}. Corollary~\ref{pure:gap} further proves that the transfer operator of an infinite lattice row---the plane of sites at fixed time---has a spectral gap of at least $c/R$, which is the lattice input needed for the particle analysis.
+
+Let $\cH$ be the Hilbert space of the quantum field theory of Theorem~\ref{thm:limit}, $\Omega$ its vacuum, and $M$ its mass operator. We also denote the mass gap by $m>0$; in Theorem~\ref{thm:main}, Sections~\ref{sec:rare-and-end}--\ref{sec:discussion}, and Appendix~\ref{app:boosts}, the bare symbol $m$ never denotes magnetization. References prefixed by II belong to \cite{PartTwo}, and those prefixed by VIII belong to \cite{PartEight}. Let $\cH_{\rm p}$ be the closed span of the eigenvectors of $M$ orthogonal to $\Omega$, and let $\Gamma(\cH_{\rm p})$ be the symmetric Fock space over $\cH_{\rm p}$.
 
 \begin{theorem}[Completeness]\label{thm:main}
 There are isometries $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwine the representations of the connected Poincar\'e group and are the identity on $\C\Omega\oplus\cH_{\rm p}$. On particles with different velocities they are the limits, as $t\to+\infty$ and $t\to-\infty$, of products of localized states of the single particles. (The precise statement is Lemma~II.5.20(iv), with the product maps of Section~\ref{sec:uses0}.) Both are onto:
@@ -110,27 +131,48 @@ There are isometries $\Omega_+,\Omega_-:\Gamma(\cH_{\rm p})\to\cH$ that intertwi
 \]
 So the scattering matrix $\Omega_+^*\Omega_-$ is unitary, and $M$ has no singular continuous spectrum. The gap $m$ is the mass of a particle. The masses of the particles, counted with multiplicity, accumulate only at sums of at least two masses of particles. (Decompose the representation of the connected Poincar\'e group on $\cH_{\rm p}$ into irreducible ones. The multiplicity of a mass is the number of the summands with this mass.)
 \end{theorem}
-The theorem does not say how many kinds of particles there are. In the ordered phase numerical work finds bound states of the lightest particle \cite{Caselle}. The walls between the two phases should not be particles here: in two space dimensions one expects that the energy of a wall is proportional to its length.
 
-Without a field completeness was proved for $\beta\uparrow\beta_c$ in \cite{PartTwo}, and with a field for $\beta\uparrow\beta_c$, for $\beta=\beta_c$ and for $\beta\downarrow\beta_c$ in \cite{PartEight}. Theorem~\ref{thm:main} is the last case in three dimensions, if the field is a fixed multiple of its natural unit. (In two dimensions the ordered phase without a field is different: there the excitations are pairs of walls.) The critical theory itself has no particles of positive mass, by its scale invariance, and we say nothing about it.
+Theorem~\ref{thm:main} does not determine how many particle species appear in the ordered phase. Numerical and analytical studies point to bound states of the lightest particle \cite{Caselle}, whereas domain walls between the two phases should not form particles in two space dimensions because a wall's energy grows with its length.
 
-\paragraph{The two parts.} Sections~\ref{sec:inputs9} to~\ref{sec:purelimit} contain the proofs of Theorems~\ref{thm:limit} and~\ref{thm:lattice}. They are the same as in the first version of this paper, which contained only this part. Sections~\ref{sec:parttwo} to~\ref{sec:end0} are new and contain the proof of Theorem~\ref{thm:main}. Its ideas are explained in Section~\ref{sec:parttwo}. The rest of this introduction, except for its last paragraph, is about the first part.
+Together with \cite{PartTwo} (zero field, $\beta\uparrow\beta_c$) and \cite{PartEight} (nonzero rescaled field for $\beta\uparrow\beta_c$, $\beta=\beta_c$, and $\beta\downarrow\beta_c$), Theorem~\ref{thm:main} settles the massive scaling limits of all translation-invariant pure states of the three-dimensional nearest-neighbor Ising model at zero or nonzero rescaled field (Table~\ref{tab:regimes} and Figures~\ref{fig:phase}--\ref{fig:spectrum}). The critical theory at $(\beta_c,0)$ is scale invariant \cite{Huang} and contains no massive particles; we say nothing about it here.
 
-\paragraph{What was known.} For every fixed $\beta>\beta_c$ the truncated pair function decays exponentially \cite{DCGR}. The rate is not explicit there, and nothing is said about it for $\beta\downarrow\beta_c$. The exponents were determined in \cite{Ordered} and \cite{LowTemp}: $m(\beta_c+t)=t^{\Delta/(3-E)+o(1)}$, $\chi(\beta_c+t)=t^{-(3-2\Delta)/(3-E)+o(1)}$ and $\xi(\beta_c+t)=t^{-1/(3-E)+o(1)}$. A factor $t^{o(1)}$ may tend to infinity. So these results do not show that the limit has a gap, and not even that the field has a finite nonzero mean in it. Above the critical temperature the scaling limit without a field was constructed in \cite{Hot}, and it has a mass gap. With a field on the natural scale the limits below the critical temperature were constructed in \cite{PartEight}. A field breaks the symmetry between the phases and makes distant boundaries harmless. Without a field this help is missing.
+\begin{table}[t]
+\centering
+\small
+\caption{Massive scaling limits of translation-invariant pure states of the nearest-neighbor 3D Ising model near $(T_c,0)$.}
+\label{tab:regimes}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime near $(T_c,0)$ & Pure states & Scaling limit \& mass gap & All-energy completeness \\
+\midrule
+$T>T_c,\ h=0$ (disordered) & Unique & \cite{Hot} & \cite{PartTwo} \\
+All $T,\ h\neq 0$ (rescaled field) & Unique & \cite{PartEight} & \cite{PartEight} \\
+$T=T_c,\ h=0$ (critical) & Unique & Massless CFT \cite{Huang} & No massive particles \\
+$T<T_c,\ h=0^\pm$ (ordered) & Two ($+$, $-$) & \textbf{Theorems~\ref{thm:limit}--\ref{thm:lattice}} & \textbf{Theorem~\ref{thm:main}} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-In two dimensions the pair functions below the critical temperature are known explicitly in the scaling limit \cite{WMTB}. Far below the transition the pure phases of the $\phi^4$ theory in two dimensions with a weak coupling around one minimum have a mass gap \cite{GJS}, by convergent expansions. Here there is no small parameter.
+\subsection{Prior work}
+For any fixed $\beta>\beta_c$, Duminil-Copin, Goswami, and Raoufi \cite{DCGR} proved exponential decay of $T_\beta$, with a rate that is not uniform as $\beta\downarrow\beta_c$. In \cite{LowTemp,Ordered} we determined $m$, $\chi$, and $\xi$ up to sub-power factors, namely $m(\beta_c+t)=t^{\Delta/(3-E)+o(1)}$, $\chi(\beta_c+t)=t^{-(3-2\Delta)/(3-E)+o(1)}$, and $\xi(\beta_c+t)=t^{-1/(3-E)+o(1)}$. A factor $t^{o(1)}$ may diverge or vanish, so those bounds did not yield a mass gap or a finite nonzero field mean. Above $T_c$ without a field, we constructed the massive scaling limit in \cite{Hot}. We also treated nonzero rescaled fields across all temperatures in \cite{PartEight}, where the field shields the interior from distant boundaries. Without a field, that shield is gone.
 
-\paragraph{The magnetization.} It is easy to see that $m^2\le CA_N$. Suppose that $m^2$ is much smaller than $A_N$, and let $H=A_N/m^2$. Then cubes of side $N$ look critical, and the plus state is a mixture on this scale. How does $m$ grow with $\beta$? Its derivative is a sum over bonds of the covariance of the energy of the bond with a distant spin. Two facts give a lower bound for it.
+In two dimensions, the pair correlation functions in the ordered phase are known explicitly in the scaling limit \cite{WMTB}. Far below the transition in weakly coupled $\phi^4_2$, Glimm, Jaffe, and Spencer \cite{GJS} proved a mass gap by convergent expansions, while Koch \cite{Koch} and Imbrie \cite{Imbrie} constructed an isolated particle and a two-particle bound state. At very low temperatures in the lattice Ising model ($d\ge 3$), Schor \cite{Schor} proved an upper gap above the lowest excitation.
 
-\emph{First, the energy feels what a pair of spins feels} (Section~\ref{sec:joining}). Let a boundary, or a field, or a third spin act on a region from outside. If it changes the mean of $\sigma_x\sigma_y$ for two spins at distance $N$, then it changes the energy of each bond near them, by the amount that the critical theory predicts. This is true for an arbitrary exterior, and the constants do not get worse when the action is exponentially weak. The proof joins the random currents of two pairs of marked points by tubes, as in \cite{Therm,Hot}.
+On the scattering side, we constructed stable particles at masses below $2m$ in the disordered phase $T>T_c$ and at $(T_c,h\neq 0)$ in \cite{Goel211}. We then proved all-energy completeness above $T_c$ without a field in \cite{PartTwo} and at all temperatures with a nonzero field in \cite{PartEight}. Earlier local field-theoretic results either relied on weak coupling via the Bethe--Salpeter equation below a fixed particle threshold, as in Spencer and Zirilli \cite{SpencerZirilli} for $\lambda\mathcal P(\varphi)_2$ (with weak-coupling Bethe--Salpeter threshold control in $2+1$ dimensions in Bros and Iagolnitzer \cite{BrosIagolnitzer}), or treated integrable two-dimensional models built from factorizing $S$-matrices \cite{Lechner}. See \cite{PartTwo} for a fuller survey. Outside integrable two-dimensional models, we know of no earlier proof of completeness in a broken-symmetry phase without a small parameter.
 
-\emph{Second, large blocks have the right sign} (Section~\ref{sec:order}). Consider a cube of side $L=H^2$, in units of $N$. Suppose that its mean spin is less than $\frac12m$ with a probability of more than $H^{-P}$. Then one can tilt the state such that this block has the wrong magnetization, while a much larger block has the right one. By an inequality of Lebowitz and Pfister the quotient of the two local magnetizations varies only at the expense of the energy. The quotient has to pass from one value to the other across a surface around the block, which consists of at least $cL^2$ cells. By the first fact this costs so much energy that $\log Z$ would change too fast with $\beta$. Therefore the event is rare. With this input the cut of \cite{Ordered} around the cluster of the boundary works at the scale $N$, and it gives $m\,m'\ge c\,W\!A_N\,(A_N/m^2)^{-1/4}$, where $W$ is the response of the energy at the scale $N$. This implies $m^2\ge cA_N$.
+\subsection{Overview of the proof}
+Our argument proceeds in four stages. First, we remove the sub-power factor between $m(\beta)^2$ and $A_{N(\beta)}$ (Appendix~\ref{app:part1-order}). The upper bound $m(\beta)^2\le C A_N$ is quick. For the lower bound, we show in Appendix~\ref{sec:joining} (Theorems~\ref{join:main} and~\ref{join:two}) that if an arbitrary exterior graph changes the expectation of $\sigma_x\sigma_y$ for spins separated by distance $N$, then it shifts nearby bond energies by the amount predicted by the critical theory, even when the exterior perturbation is exponentially weak. Combining this with an inequality of Lebowitz and Pfister \cite{LebowitzPfister}, we rule out large blocks with the wrong magnetization (Appendix~\ref{sec:order}): tilting the state to flip a cube of side $L N$ forces the local magnetization ratio to vary across a surface of $c L^2$ cells, costing more energy than the temperature derivative of $\log Z$ allows. Feeding this large-block control into the boundary-cluster cut of \cite{Ordered} gives $m(\beta)\,m'(\beta)\ge c\,W(N)\,A_N (A_N/m(\beta)^2)^{-1/4}$, where $W(N)$ is the energy response at scale $N$ (Section~\ref{ring3:near}), whence $c\,A_N\le m(\beta)^2\le C\,A_N$ (Theorem~\ref{order:main}).
 
-\paragraph{The gap.} A truncated pair function is a sum over long random currents, each weighted with the probability that the current is not connected to the boundary. We show that a current from $0$ to $x$ has a large capacity in a number of cubes of side $N$ that is proportional to $|x|/N$ (Sections~\ref{sec:meet} and~\ref{sec:capacity}). Then the second factor is at most $\langle e^{-uX}\rangle^+$, where $X$ is a sum of local averages of spins in these cubes. This is exponentially small if the spins in distant cubes have, on the whole, the right sign. To prove this, we compare the tilts $e^{uX}$ and $e^{-uX}$ (Section~\ref{sec:tilt}). If the second one could reverse the local magnetization, then the difference would have to disappear along each ray that leaves the cube, and again by the first fact this would cost energy along all rays. The total energy at our disposal is bounded by the growth of $m$ on a short interval of temperatures. So the argument works at \emph{good} temperatures, where $m$ does not grow by more than a factor $\frac32$ on such an interval. By the bound $m^2\asymp A_N$ there are many good temperatures, but at first not all are good.
+Second, we prove the mass gap at good temperatures and extend it to all $\beta$ near $\beta_c$ (Appendix~\ref{app:part1-gap} and Section~\ref{sec:purelimit}). Expanding $T_\beta(0,x)$ over long random currents from $0$ to $x$, we show that each current accumulates large capacity in at least $c|x|/N$ cells of side $N$ (Appendices~\ref{sec:meet} and~\ref{sec:capacity}). The weight of the event that the current misses the boundary is then bounded by $\langle e^{-uX}\rangle^+_\beta$ for a sum $X$ of cell-averaged spins and a small parameter $u>0$. In Appendix~\ref{sec:tilt}, we compare the tilts $e^{uX}$ and $e^{-uX}$ along random rays to infinity, bounding the energy cost by the increment of $m$ over $[\beta-\delta t,\beta]$, where $t=\beta-\beta_c$. At \emph{good} temperatures satisfying $m(\beta)\le \frac32 m(\beta-\delta t)$, we obtain exponential decay of $T_\beta$ at scale $N(\beta)$ (Theorem~\ref{tilt:gap}) and exponential decay of the probability of wrong-phase patches of spatial dimension $a<2$ (Theorem~\ref{tilt:many}). In Section~\ref{sec:purelimit}, we add a small field on a spherical shell to decouple a large ball from infinity via \cite{PartEight}. Along sequences of good temperatures, all moments therefore converge to a single limit independent of $\delta$. Because good temperatures are dense on logarithmic scales (Corollary~\ref{tilt:dense}) and $m(\beta)$ increases with $\beta$, it follows that $\mathsf b_R m(\beta)$ converges as $\beta\downarrow\beta_c$ without restriction. Every temperature near $\beta_c$ is then good, which proves Theorems~\ref{thm:limit} and~\ref{thm:lattice}.
 
-\paragraph{All temperatures.} At good temperatures the exponential decay makes the boundary of a large ball harmless. In a ball the scaling limit exists for all temperatures: the critical theory determines it by analytic continuation \cite{PartEight}. So the limit of the pure phase exists along good temperatures, it is always the same one, and it determines the magnetization there. The magnetization is a monotone function, and good temperatures are dense on the logarithmic scale. So $\mathsf b_Rm$ converges for all temperatures. This in turn shows that $m$ grows regularly, and therefore \emph{all} temperatures close to the critical one are good (Section~\ref{sec:purelimit}).
+Third, we address the second phase (Section~\ref{sec:rare} and Appendix~\ref{app:rare}). The cluster method of \cite{PartEight,PartTwo} holds spins fixed on one or two lattice rows and needs distant regions to decouple. Without a field, a distant shell of minus spins drives the interior into the wrong phase, so uniform mixing fails. Instead, we prove Theorem~\ref{rare:main} and Corollary~\ref{rare:states}: if an event $F$ in a ball of radius $r\ge 2$ within a lattice row has vacuum probability $\E[F]\le e^{-s}$, then its expectation in any unit-norm state of energy at most $y$ is at most $e^{-c s^{2/9}}$, once $s\ge C(\log r)^9$ and $s\ge s_0(y)$.
 
-\paragraph{What is not proved here.} We do not say which kinds of particles the limit theory contains. We also do not show that $\xi(\beta)/R(\beta)$ converges.
+Our proof of Theorem~\ref{rare:main} starts by controlling the wrong phase simultaneously in $\mathsf m$ well-separated boxes of side $l$, pairing the plus state with an independent copy of itself (Appendix~\ref{sec:two}). Random currents then give a positive-weight representation whose disconnectivity factor decays as $e^{-c l\mathsf m}$ via the multi-source estimates of Appendix~\ref{sec:several}, and the spectral theorem transfers the resulting operator-norm bound back to a single copy. We next expose the spins inside the ball tile by tile (Appendix~\ref{app:rare-proof}). Using Doob's maximal inequality, we bound the total discrepancy from plus boundary conditions, while the inequality of Griffiths, Hurst, and Sherman \cite{GHS} bounds the density of the plus-boundary law with respect to the vacuum by $2$.
+
+Fourth, we recover the cluster and boost estimates of \cite{PartTwo} on top of Theorem~\ref{rare:main} (Section~\ref{sec:end0} and Appendices~\ref{app:clusters}--\ref{app:boosts}). Conditional expectations preserve vacuum expectations, so we only need pinned-spin bounds outside a vacuum-rare set. We recover spatial locality of clusters, localization into finitely many balls separated by an empty collar, finite-dimensional readings of distant regions, and cluster boosts, with stretched-exponential errors $\exp(-c d^{\,\mathsf a})$ at separation $d$ instead of $e^{-cd}$. For long times $t$, we replace the single-step propagation bound of \cite{PartTwo} by a multi-step bound using steps of length at most one, whose errors add rather than multiply. Combining these estimates with the scattering framework of \cite{PartTwo}, we finish Theorem~\ref{thm:main} in Section~\ref{sec:end0}.
+
+\subsection{Organization of the paper}
+In Sections~\ref{sec:inputs9}--\ref{sec:discussion}, we present the main body of the paper, while Appendices~\ref{app:part1-order}--\ref{app:boosts} contain the full lattice, random-current, two-copy, cluster, and boost proofs. Section~\ref{sec:inputs9} gathers the critical inputs and the length scale $R(\beta)$. Section~\ref{sec:purelimit} summarizes the lattice estimates of Appendices~\ref{app:part1-order}--\ref{app:part1-gap} and proves Theorems~\ref{thm:limit} and~\ref{thm:lattice}. Section~\ref{sec:rare-and-end} presents Theorem~\ref{rare:main}, its massless counterexample, Corollary~\ref{rare:states}, and the proof of Theorem~\ref{thm:main} from Appendices~\ref{app:rare}--\ref{app:boosts}. Section~\ref{sec:discussion} discusses two-dimensional obstructions and four open problems.
 
 \section{Notation, and what we use from earlier work}\label{sec:inputs9}
 Distances are in the maximum norm, if nothing else is said. $Q_r(x)$ is the set of the sites at distance at most $r$ from $x$, and $\partial Q_r(x)$ is its outer boundary. For a finite set $Q$ of sites $V_Q$ is the uniform probability on $Q$. For measures $\alpha,\alpha'$ and a function $G$ of two sites $G(\alpha,\alpha')=\sum_{x,y}\alpha(x)\alpha'(y)G(x,y)$. For a bond $e=ij$ let $B_e=\sigma_i\sigma_j$. We write $c,C$ for positive constants that may change from line to line. They do not depend on the temperature.
@@ -140,7 +182,7 @@ Let $G_c$ be the pair function at $\beta_c$, and let $A_r$ be its mean over the 
 \begin{equation}\label{ring3:powers}
  c\,(r'/r)^{p_-}\le\frac{A_r}{A_{r'}}\le C\,(r'/r)^{p_+}\qquad(1\le r\le r')
 \end{equation}
-\cite{Huang,Therm}. We may take $p_\pm$ as close to $p$ as we like. Let $d_r$ be the second norm, at $\beta_c$, of the conditional mean of $B_e-\E B_e$, given the spins outside of the Euclidean ball of radius $r$ about an endpoint of $e$. Let $E$ be the scaling dimension of the energy, that is, the smallest positive dimension of an even field. For every $\epsilon>0$ the quotient $d_r/d_u$ lies between $c_\epsilon(r/u)^{-E-\epsilon}$ and $C_\epsilon(r/u)^{-E+\epsilon}$ for $1\le u\le r$ \cite[Lemma~3.1]{Hot}. We have $E<3$ and $p+E<6$. Let $W(r)=r^3d_r$. By \cite[(4.2)]{Hot}
+\cite{Therm,Huang}. We may take $p_\pm$ as close to $p$ as we like. Let $d_r$ be the second norm, at $\beta_c$, of the conditional mean of $B_e-\E B_e$, given the spins outside of the Euclidean ball of radius $r$ about an endpoint of $e$. Let $E$ be the scaling dimension of the energy, that is, the smallest positive dimension of an even field. For every $\epsilon>0$ the quotient $d_r/d_u$ lies between $c_\epsilon(r/u)^{-E-\epsilon}$ and $C_\epsilon(r/u)^{-E+\epsilon}$ for $1\le u\le r$ \cite[Lemma~3.1]{Hot}. We have $E<3$ and $p+E<6$. Let $W(r)=r^3d_r$. By \cite[(4.2)]{Hot}
 \begin{equation}\label{limit3:growth}
  c\,(r'/r)^{0.28}\le\frac{W(r')}{W(r)}\le C\,(r'/r)^{2.01}\qquad(1\le r\le r').
 \end{equation}
@@ -199,8 +241,235 @@ The next statement is about the model \emph{with} a field. We use it for an auxi
 There are $\nu,C,R_0>0$ such that for all $\beta>\beta_c$ with $R=R(\beta)\ge R_0$ the Ising model on the whole lattice with the coupling $\beta$ and the field $1/S$ has one state $\Pp_R$, and the following holds. Let $\Gamma$ be a union of $q$ sets, each in a cube of radius one, and let $V$ be a finite set of sites at distance at least $s\ge\frac12$ from $\Gamma$. Then the conditional laws of the spins on $\Gamma$ under $\Pp_R$, given two different assignments on $V$, have a distance of at most $Cq\,e^{-\nu s}$ in total variation.
 \end{proposition}
 
+
+Random-current bands and losses, together with a summary of notation and length-unit conventions across the appendices (Table~\ref{tab:notation}), are collected at the start of Appendix~\ref{app:part1-order}.
+
+
+\section{The scaling limit and the mass gap}\label{sec:purelimit}
+
+In this section we prove Theorems~\ref{thm:limit} and~\ref{thm:lattice} from the lattice estimates established in Appendices~\ref{app:part1-order} and~\ref{app:part1-gap}. Two geometric facts underlie those appendices. First, any exterior perturbation that shifts pair correlations at scale $N(\beta)$ shifts nearby bond energies proportionally (Appendix~\ref{sec:joining}); combined with the Lebowitz--Pfister inequality across a surface of $c L^2$ cells around a large cube, this rules out wrong-phase blocks and removes the sub-power gap between $m(\beta)^2$ and $A_{N(\beta)}$ (Appendix~\ref{sec:order}). Second, any long random current from $0$ to $x$ builds up large capacity in at least $c|x|/N$ cells (Appendices~\ref{sec:meet}--\ref{sec:capacity}), and comparing opposite spin tilts $e^{\pm uX}$ along rays to infinity bounds their energy cost by the increment of $m$ across a short temperature interval (Appendix~\ref{sec:tilt}).
+
+Specifically, the construction below uses four outputs from Appendices~\ref{app:part1-order} and~\ref{app:part1-gap}:
+\begin{enumerate}
+\item \emph{Order at the correlation scale (Appendix~\ref{sec:order}, Theorem~\ref{order:main}).} For all $\beta>\beta_c$ close to $\beta_c$, we have $c\,A_{N(\beta)}\le m(\beta)^2\le C\,A_{N(\beta)}$, and hence $c\,A_R\le m(\beta)^2\le C\,A_R$ by Proposition~\ref{limit3:heated}(i).
+\item \emph{Good temperatures and exponential decay (Appendix~\ref{sec:tilt}, Theorem~\ref{tilt:gap}).} Writing $t=\beta-\beta_c>0$, call $\beta$ \emph{good} with parameter $\delta\in(0,\frac12]$ if $m(\beta)\le \frac32 m(\beta-\delta t)$ (condition~\eqref{tilt:good}). At every good temperature close to $\beta_c$,
+\[
+ 0\le \langle\sigma_0\sigma_x\rangle^+_\beta - m(\beta)^2 \le C\,A_{N(\beta)}\,e^{-c|x|/N(\beta)} \qquad (|x|\ge \lfloor c_1 N(\beta)\rfloor),
+\]
+and the proof records the Laplace-transform bound $T_\beta(ke_1)\le T_\beta(k_0e_1)\,e^{-(k-k_0)/\xi'}$ for $k\ge k_0$ (equation~\eqref{tilt:laplace} in Appendix~\ref{sec:tilt}), with $\xi'=\xi(\beta)$.
+\item \emph{Density of good temperatures (Appendix~\ref{sec:tilt}, Corollary~\ref{tilt:dense}).} For every $\epsilon\in(0,1]$ there exists $\delta>0$ such that every interval $[t_0,(1+\epsilon)t_0]$ with $t_0>0$ small contains a point $t$ for which $\beta_c+t$ satisfies~\eqref{tilt:good}.
+\item \emph{Wrong-phase suppression on sparse patches (Appendix~\ref{sec:tilt}, Theorem~\ref{tilt:many}).} Once $m(\beta)\le \frac{11}{10}m(\beta-\delta t)$ and a family of $n$ patches has spatial growth dimension $1\le a<2$ as in \eqref{tilt:count}, the sum of patch spin averages $\sum_i\sigma(\pi_i)$ falls below $\frac12 n m(\beta)$ with probability at most $e^{-cn}$. Corollary~\ref{pure:good-all} below extends this bound to all $\beta>\beta_c$ close to $\beta_c$, supplying the multi-box estimates of Appendix~\ref{app:rare}.
+\end{enumerate}
+
+We show that the plus state has a scaling limit for $\beta\downarrow\beta_c$, and that this limit has a mass gap. In Section~\ref{sec:tilt} the gap was proved at good temperatures only. We first take the limit along these. It is always the same one. This determines the magnetization at all other temperatures, and then we see that all temperatures are good.
+
+Let $\langle\,\cdot\,\rangle^+=\langle\,\cdot\,\rangle^+_\beta$ be the plus state without a field, $m(\beta)=\langle\sigma_0\rangle^+_\beta$, and $T_\beta(x,y)$ the covariance of $\sigma_x$ and $\sigma_y$ in this state. Let $R=R(\beta)$ be the unit of length from \eqref{limit3:R}, and let $S=R^3/\mathsf b_R$ and $X_R(f)=S^{-1}\sum_xf(x)\sigma_x$ be as in Section~\ref{limit3:unit}. Lengths are in units of $R$ lattice steps. We write $t=\beta-\beta_c$. Let $\Delta$ and $E$ be the scaling dimensions of the spin and of the energy.
+
+\begin{theorem}\label{pure:limit}
+Let $\beta\downarrow\beta_c$. In the plus states without a field the fields $X_R$ converge in law, with all moments, to a random field $X$ on $\R^3$. It is invariant under all Euclidean motions and reflection positive. The quantum field theory that it defines has one vacuum, it has other states, and it has a mass gap in $(0,\infty)$. Moreover there are $\mathsf M,C,c>0$ such that the following holds.
+\begin{enumerate}
+\item $m(\beta)\,\mathsf b_{R(\beta)}\to\mathsf M$, and $\mathsf M$ is the mean of $X$. In particular $m(\beta_c+t)$ is a regularly varying function of $t$ with the index $\Delta/(3-E)$ at $t=0$.
+\item For all $\beta>\beta_c$ close to $\beta_c$ and all sites
+\begin{equation}\label{pure:lattice}
+ 0\le T_\beta(x,y)\le\begin{cases}CA_{\max(|x-y|R,1)}&(|x-y|\le1),\\CA_R\,e^{-c|x-y|}&(|x-y|\ge1).\end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+The minus states converge to $-X$. So there is only one theory of this kind, up to the sign of the field and the choice of the unit of length.
+
+\begin{proof}
+For $0<\delta\le\frac12$ let $\mathcal G_\delta$ be the set of all $\beta$ close to $\beta_c$ with $m(\beta)\le\frac32m(\beta-\delta t)$, as in \eqref{tilt:good}. For $\beta\in\mathcal G_\delta$ \eqref{pure:lattice} holds, with constants that depend on $\delta$: for $|x-y|\ge1$ this is Theorem~\ref{tilt:gap}, since $R(\beta)$ is of the order $N(\beta)$, and at bounded distances we use $T_\beta\le G_\beta$ and \eqref{ring3:pair}. In steps 1 to 3 the number $\delta$ is fixed, and $C,c$ may depend on it. They do not depend on $K$.
+
+\emph{1. Moments.} Let $\beta>\beta_c$ be close to $\beta_c$, not necessarily in $\mathcal G_\delta$. By \cite[Theorem~2.5(i)]{Ordered} $m(\beta)\le CA_R^{1/2}$. In the plus state, and also with every further field, the variance of $X_R(f)$ is at most $S^{-2}\sum_{x,y}|f(x)f(y)|G_\beta(x,y)$ by \cite[Corollary~1.3]{DSS}. So by \eqref{ring3:pair}, for every bounded $f$ with support in a cube of side one
+\begin{equation}\label{pure:moments}
+ \big\langle e^{aX_R(f)}\big\rangle^+\le e^{C(|a|+a^2)}\qquad(a\in\R,\ \|f\|_\infty\le1).
+\end{equation}
+The same bound holds in a state with an additional field, if the means of the spins in this cube are at most $CA_R^{1/2}$ in absolute value.
+
+\emph{2. A field on a shell.} Let $\Omega_K$ be the Euclidean ball of radius $K$ about the origin, $K\ge10$, and $\Sigma=\Omega_{2K}\setminus\Omega_K$. We compare three laws.
+\begin{itemize}[leftmargin=*]
+\item $\mathsf P$ is the plus state without a field.
+\item $\mathsf Q$ has the density proportional to $e^{X_R(\one_\Sigma)}$ with respect to $\mathsf P$. This adds the field $1/S$ on the shell $\Sigma$.
+\item $\mathsf B$ has the density proportional to $e^{X_R(\one_\Sigma)}$ with respect to the law $\mu_{2K,R}$ of Section~\ref{limit3:ballsec}, which has the coupling $\beta$ in $\Omega_{2K}$ and $\beta_c$ outside, and no field.
+\end{itemize}
+Let $f_1,\dots,f_\ell$ be bounded functions with support in $\Omega_L$, $1\le L\le\frac K4$, that are continuous outside of a closed set of measure zero. We claim that for $\beta\in\mathcal G_\delta$
+\begin{equation}\label{pure:three}
+ \big|\E_{\mathsf P}[X_R(f_1)\cdots X_R(f_\ell)]-\E_{\mathsf B}[X_R(f_1)\cdots X_R(f_\ell)]\big|\le C_fe^{-cK} ,
+\end{equation}
+where $C_f$ depends on $\delta$ and on the $f_i$, but not on $K$ and $\beta$.
+
+\emph{From $\mathsf P$ to $\mathsf Q$.} By the inequality of Griffiths, Hurst and Sherman the covariances in the plus state with an additional field $\ge0$ are at most $T_\beta$. For $x\in\Omega_{K/4}$ and $y\in\Sigma$ the Euclidean distance is at least $\frac34K$, so in the maximum norm $|x-y|\ge\frac25K$. So by \eqref{pure:lattice}
+\[
+ 0\le\E_{\mathsf Q}\sigma_x-m(\beta)\le S^{-1}\sum_{y\in\Sigma}T_\beta(x,y)\le CS^{-1}R^3K^3A_Re^{-2cK/5}\le CA_R^{1/2}e^{-cK/3} .
+\]
+For the last step recall that $S$ is of the order $R^3A_R^{1/2}$. By association $\mathsf Q$ dominates $\mathsf P$ stochastically. So there is a coupling of spins $\sigma\le\sigma'$ with these laws, and the fields $X_R(f_i)$ of $\sigma$ and of $\sigma'$ have a difference with the first absolute moment at most $C_fe^{-cK/3}$. All moments are bounded by \eqref{pure:moments}. So by interpolation the second norm of the difference is at most $C_fe^{-cK}$, with a smaller $c$, and by H\"older's inequality so is the difference of the means of the products.
+
+\emph{From $\mathsf Q$ to $\mathsf B$.} Both laws have the coupling $\beta$ on all bonds in $\Omega_{2K}$ and the same field there. Let $\Sigma'$ be the set of the sites with $\frac54K<|x|_2<\frac74K$, and $\Gamma$ a set of sites next to the sphere of radius $\frac32K$ that separates $\Omega_L$ from the outside of $\Sigma'$. Let $V$ be the finite set of the sites outside of $\Sigma'$ that have a neighbor in $\Sigma'$. For each assignment on $V$ the conditional law of the spins in $\Sigma'$ is the same for $\mathsf Q$, for $\mathsf B$, and for the state $\Pp_R$ of Proposition~\ref{ring3:weak}, which has this field everywhere. $\Gamma$ is covered by $CK^2$ cubes of radius one with a distance of at least $\frac K8$ from the outside of $\Sigma'$, if $K$ is large. By Proposition~\ref{ring3:weak} the laws of the spins on $\Gamma$ under $\Pp_R$, given two different assignments on $V$, have a distance of at most $CK^2e^{-\nu K/8}$ in total variation. So this holds for the laws of the spins on $\Gamma$ under $\mathsf Q$ and under $\mathsf B$. Given the spins on $\Gamma$ both laws agree inside of $\Gamma$. So the two laws of the spins on $\Omega_L$ have at most this distance. The moments of the $X_R(f_i)$ under both laws are bounded uniformly in $K$ and $\beta$: let $\rho>0$ be so small that $\rho R\le c\,N(\beta)$ with the constant $c$ in \cite[Theorem~2.5]{Ordered}. For $z\in\Omega_L$ there is no field in $Q_\rho(z)$. So given any spins outside of this cube, the mean of $\sigma_z$ is at most the one for plus spins there in absolute value, which is at most $CA_{\rho R}^{1/2}\le C'A_R^{1/2}$ by \cite[Theorem~2.5(i)]{Ordered}, and \eqref{pure:moments} follows as above. The Cauchy--Schwarz inequality gives \eqref{pure:three}. For small $K$ it holds with a large $C_f$.
+
+\emph{3. Good temperatures.} Let $\beta\downarrow\beta_c$, without any restriction. By Proposition~\ref{limit3:ball} for the ball $\Omega_{2K}$ the moments of $\mu_{2K,R}$ converge, also those with the test $\one_\Sigma$, and by \eqref{limit3:wick} we may expand $e^{X_R(\one_\Sigma)}$ in the numerator and in the denominator, uniformly in $R$. Hence $\E_{\mathsf B}[X_R(f_1)\cdots X_R(f_\ell)]$ converges to a number $\mathsf m_K(f_1,\dots,f_\ell)$. It does not change if all $f_i$ are replaced by $f_i\circ\mathsf U$ with the same $\mathsf U\in O(3)$, since the shell is invariant.
+
+Now let $\beta\downarrow\beta_c$ in $\mathcal G_\delta$. By \eqref{pure:three} the upper and the lower limit of $\E_{\mathsf P}[X_R(f_1)\cdots X_R(f_\ell)]$ differ from $\mathsf m_K(f_1,\dots,f_\ell)$ by at most $C_fe^{-cK}$. Let $K\to\infty$. So this mean converges, and the limit is $\lim_K\mathsf m_K(f_1,\dots,f_\ell)$. It does not depend on $\delta$. For $\ell=1$ and the indicator of a cube of volume one we get, since the number of the sites in it is $R^3(1+o(1))$,
+\begin{equation}\label{pure:good}
+ m(\beta)\,\mathsf b_R\to\mathsf M\qquad(\beta\downarrow\beta_c\text{ in }\mathcal G_\delta),
+\end{equation}
+with the same $\mathsf M$ for all $\delta$ for which $\beta_c$ is an accumulation point of $\mathcal G_\delta$. By Theorem~\ref{order:main} $m(\beta)\ge cA_R^{1/2}$, and $\mathsf b_R$ is of the order $A_R^{-1/2}$. So $\mathsf M>0$.
+
+\emph{4. All temperatures.} The function $W$ is regularly varying at infinity with the index $3-E>0$ \cite[Proposition~5.1]{Hot}, and $\mathsf b$ is regularly varying with the index $\Delta$ \cite[Section~4.1]{Hot}. Let $0<\epsilon<1$. By Corollary~\ref{tilt:dense} there is $\delta>0$ such that for all small $t$ there are $t_1\in[t/(1+\epsilon),t]$ and $t_2\in[t,(1+\epsilon)t]$ with $\beta_c+t_i\in\mathcal G_\delta$. Let $R_i=R(\beta_c+t_i)$ and $R=R(\beta_c+t)$. So $R_2\le R\le R_1$. By \eqref{limit3:R} $t_iW(R_i)\to1$, so for $t\to0$ the upper limit of $W(R_1)/W(R_2)=t_2/t_1\,(1+o(1))$ is at most $(1+\epsilon)^2$. By \eqref{limit3:growth} the quotient $R_1/R_2$ is bounded, and by the regular variation its upper limit is at most $\lambda=(1+\epsilon)^{2/(3-E)}$. Since $m$ is increasing by Griffiths' inequality,
+\[
+ m(\beta_c+t_1)\,\mathsf b_{R_1}\,\frac{\mathsf b_R}{\mathsf b_{R_1}}\le m(\beta_c+t)\,\mathsf b_R\le m(\beta_c+t_2)\,\mathsf b_{R_2}\,\frac{\mathsf b_R}{\mathsf b_{R_2}} .
+\]
+By \eqref{pure:good} the lower limit of the left side is at least $\mathsf M\lambda^{-\Delta}$, and the upper limit of the right side is at most $\mathsf M\lambda^\Delta$. Let $\epsilon\to0$. This proves $m(\beta)\mathsf b_{R(\beta)}\to\mathsf M$ for $\beta\downarrow\beta_c$ without any restriction. Since $tW(R(\beta_c+t))\to1$, the function $t\mapsto R(\beta_c+t)$ is regularly varying at $0$ with the index $-1/(3-E)$. So $m(\beta_c+t)$ is regularly varying with the index $\Delta/(3-E)$, and (i) is proved, up to the statement that $\mathsf M$ is the mean of $X$.
+
+In particular $m(\beta_c+t)/m(\beta_c+(1-\delta)t)\to(1-\delta)^{-\Delta/(3-E)}$ for every $\delta\in(0,1)$. Fix $\delta_0\in(0,\frac12]$ so small that this limit is less than $\frac32$. Then $\mathcal G_{\delta_0}$ contains all $\beta>\beta_c$ close to $\beta_c$. This proves (ii), and step 3 for $\delta=\delta_0$ proves that all moments converge for $\beta\downarrow\beta_c$.
+
+\emph{5. The limit theory.} The rest is as in the proof of \cite[Theorem~VIII.4.3]{PartEight}, steps 3 and 4. For the growth of the moments \cite[(VIII.4.6)]{PartEight}, for the determination of the laws by them, for the tightness, for the invariance under translations and for the growth conditions of the reconstruction one needs the following facts only. The variance of $X_R(f)$ in every further field is bounded by the sum of $|f(x)f(y)|G_\beta(x,y)$, the means of the spins are at most $CA_R^{1/2}$, and the means of products of spins are not negative. The rotations are contained in step 3. For every Schwartz function $f$ the mean of $X(f)$ is the limit of $m(\beta)\,\mathsf b_R\,R^{-3}\sum_xf(x)$, that is, $\mathsf M\int f$. So $\mathsf M$ is the mean of $X$. The plus state is reflection positive in the coordinate planes, since it is the limit of the states in cubes with plus spins outside. The covariances decay exponentially by \eqref{pure:lattice}, and by association so do those of bounded Lipschitz functions of finitely many smeared fields. So the vacuum is unique and there is a mass gap. There are other states: $\langle\sigma_x\sigma_y\rangle^+\ge cA_{|x-y|R}$ for $0<|x-y|\le1$ by Griffiths' inequality and \eqref{ring3:pair}. So for tests $f\ge0$ with $\int f=1$ on the scale $r$ at positive times $\Cov(X(\theta f),X(f))\ge cr^{-p}-C$ as there, and this is positive for small $r$.
+\end{proof}
+
+\begin{corollary}\label{pure:gap}
+Let $\pi$ be the law of an infinite row in the plus state, that is, of the spins in the plane of the sites with the time zero. Let $H_R\ge0$ be the generator of the reversible Markov chain of the rows on $L^2(\pi)$, as in \cite[Corollary~VIII.4.4]{PartEight}: $e^{-H_R/R}$ is the transfer operator for one step of the lattice. There is $\nu_0>0$ such that for all $\beta>\beta_c$ close to $\beta_c$ all positive energies of the infinite row are at least $\nu_0$: $\langle f,e^{-sH_R}f\rangle\le e^{-\nu_0s}\|f\|^2$ for $s\ge0$ and all $f\in L^2(\pi)$ with mean zero.
+\end{corollary}
+\begin{proof}
+Let $f$ depend on the spins at the sites $x_1,\dots,x_k$ of the row, and let $c_i$ be half of the largest change of $f$ if $\sigma_{x_i}$ is reversed. Then $\sum_ic_i\sigma_{x_i}\pm f$ are increasing functions. Let $e_0$ be the unit vector in the positive time direction. For the row and its translate by $se_0$, $s\in R^{-1}\Z$, association gives, as in \cite[Lemma~3.3]{LowTemp},
+\[
+ |\langle f,e^{-sH_R}f\rangle-\langle f\rangle^2|\le\sum_{i,j}c_ic_j\,T_\beta(x_i,x_j+se_0)\le C_fe^{-cs}\qquad(s\ge C_f),
+\]
+with the constant $c$ in \eqref{pure:lattice}. So the spectral measure of $f$ has no mass in $(0,c)$, and no mass at zero if $f$ has the mean zero. This gives the claim for all real $s\ge0$. These functions are dense in $L^2(\pi)$.
+\end{proof}
+
+\begin{corollary}\label{pure:numbers}
+Let $\chi(\beta)=\sum_xT_\beta(0,x)$, with the sum over the lattice, and let $\xi(\beta)$ be the correlation length of the plus state in lattice steps, $1/\xi=-\lim_k\frac1k\log T_\beta(0,ke_1)$. For $\beta\downarrow\beta_c$
+\[
+ \frac{\mathsf b_R^2}{R^3}\,\chi(\beta)\to\hat\chi\in(0,\infty)\quad(R=R(\beta)),\qquad c\,R(\beta)\le\xi(\beta)\le C\,R(\beta) .
+\]
+So $\chi(\beta_c+t)$ is a regularly varying function of $t$ with the index $-(3-2\Delta)/(3-E)$ at $t=0$.
+\end{corollary}
+\begin{proof}
+By \eqref{pure:lattice} $\chi\le CR^3A_R$, since $p_+<3$. By Griffiths' inequality and \eqref{ring3:pair} $T_\beta(0,x)=G_\beta(0,x)-m(\beta)^2\ge cA_{|x|R}-CA_R$. By \eqref{ring3:powers} there is a fixed $\epsilon_0>0$ such that this is at least $c'A_R$ for $0<|x|\le\epsilon_0$. So $\chi\ge cR^3A_R$.
+
+Let $L\ge1$, $q=[0,L]^3$ and $\mathsf v_L=\Var X(\one_q)$. By Theorem~\ref{pure:limit} $S^{-2}\sum_{x,y\in q}T_\beta(x,y)\to\mathsf v_L$. By \eqref{pure:lattice} the sum of $T_\beta(x,y)$ over $x\in q$ and all $y\notin q$ is at most $CL^2R^6A_R$: a site $x$ at distance $l\ge1$ from the boundary of $q$ contributes at most $CR^3A_Re^{-cl}$, and every site at most $CR^3A_R$. Since $S^2$ is of the order $R^6A_R$ and $q$ has $L^3R^3(1+o(1))$ sites, the number $S^{-2}R^3\chi=\mathsf b_R^2R^{-3}\chi$ differs from $L^{-3}\mathsf v_L$ by at most $C/L+o(1)$. So its upper and its lower limit differ by at most $2C/L$ for every $L$. This proves the convergence, and $\hat\chi>0$ by the lower bound. The index is $3-2\Delta$ times the index of $R(\beta_c+t)$.
+
+The upper bound for $\xi$ is \eqref{pure:lattice}. For the lower one let $k_0=\lfloor\epsilon_0R\rfloor$ and $k_1=\lfloor k_0/2\rfloor$. By \eqref{tilt:laplace} $e^{-(k_0-k_1)/\xi}\ge T_\beta(k_0e_1)/T_\beta(k_1e_1)\ge c'A_R/(CA_{k_1})\ge c$. So $\xi\ge c(k_0-k_1)$.
+\end{proof}
+
+\begin{corollary}\label{pure:good-all}
+For every $\eta>0$ there is $\delta>0$ such that $m(\beta_c+t)\le(1+\eta)\,m(\beta_c+(1-\delta)t)$ for all sufficiently small $t>0$. So all results of Section~\ref{sec:tilt} for good temperatures hold for all $\beta>\beta_c$ close to $\beta_c$.
+\end{corollary}
+\begin{proof}
+This is Theorem~\ref{pure:limit}(i).
+\end{proof}
+
+
+\section{Rare events in bounded-energy states and asymptotic completeness}\label{sec:rare-and-end}
+
+We now turn to Theorem~\ref{thm:main}. Because the ordered phase supports two pure states at zero field, the uniform mixing bounds of \cite{PartEight,PartTwo} fail: conditioning on a distant sphere of minus spins puts an interior ball into the opposite phase at any distance. We replace uniform mixing by Theorem~\ref{rare:main}, proved in Appendix~\ref{app:rare-proof} from the multi-source and two-copy bounds of Appendices~\ref{sec:several} and~\ref{sec:two}. In Subsection~\ref{sec:rare}, we state Theorem~\ref{rare:main}, explain the idea behind its proof, verify that the mass gap is essential, and prove Corollary~\ref{rare:states}. In Subsection~\ref{sec:end0}, we combine the resulting cluster, collar, and boost estimates of Appendices~\ref{app:clusters}--\ref{app:boosts} to complete Theorem~\ref{thm:main} (Figure~\ref{fig:spectrum}).
+
+
+\subsection{States do not see rare events}\label{sec:rare}
+We continue in the scaling-limit units of Section~\ref{sec:purelimit}, with $\pi$ the law of the infinite row at time $0$ in the plus state. Let $H=H_R$ be the generator of the Markov chain of the rows on $L^2(\pi)$. (If the transfer operator has a kernel, we put $H=\infty$ there. Then $e^{-tH}$ for $t>0$ and all cutoffs in the energy are zero on it.) Times are multiples of $\frac1R$, and $\sigma_{(t)}$ is the row at time $t$. For a set $X$ of sites in the row at time $0$ let $E_X=\E[\,\cdot\mid\sigma_X]$, the projection onto the functions of the spins \emph{on} $X$. A \emph{slab} of radius $r$ and height $h$ is the set of all sites with times in $[0,h]$ whose two space coordinates are at most $r$ in absolute value.
+\begin{theorem}\label{rare:main}
+There are $C,c>0$ with the following property. Let $r\ge2$, $l\ge C\log r$, $T\ge8l$, and let $M\ge1$ be an integer. Let $0\le F\le1$ be a function of the spins in a slab of radius $r$ and height at most $l$, or of the spins in two rows with times $\ge0$, at sites whose space coordinates are at most $r$ in absolute value. Then for all $v\in L^2(\pi)$
+\begin{equation}\label{rare:bound}
+ \E\big[F\,|(e^{-TH}v)(\sigma_{(-T)})|^2\big]\le\big(e^{Cl^3M^6}\,\E[F]+e^{-clM}\big)\|v\|^2 .
+\end{equation}
+\end{theorem}
+Here $\E[F]$ is the mean in the vacuum, that is, in the plus state. The number $M$ is free. If $\E[F]$ is tiny, we take $l$ and $M$ as powers of $\log\frac1{\E[F]}$.
+
+\emph{Idea of the proof.} To prove \eqref{rare:bound} in Appendix~\ref{app:rare-proof}, we condition on the spins at distance $2l$ from the slab and expose the interior tiles one by one. We track the cumulative discrepancy from plus boundary conditions using Doob's maximal inequality: whenever that discrepancy exceeds a threshold, the wrong phase or an atypical boundary must appear in $M$ well-separated boxes of side $l$. Pairing the plus state with an independent copy of itself turns those $M$ boxes into a positive-weight random-current event whose operator norm decays as $(Ce^{-cl})^M$ (Appendices~\ref{sec:several}--\ref{sec:two}), giving the second term $e^{-clM}$ in \eqref{rare:bound}. On the complementary event, at most $Cl^2M^5$ tiles are weak, bounding the Radon--Nikodym factor against plus boundary conditions by $e^{Cl^3M^6}$, while the inequality of Griffiths, Hurst, and Sherman \cite{GHS} bounds the plus-boundary density relative to the vacuum by $2$. Balancing $l=M\asymp s^{1/9}$ in Corollary~\ref{rare:states} then yields the exponent $s^{2/9}$.
+
+\emph{The gap is needed.} For the massless free field $\varphi$ in two space dimensions the statement is false. Let $h$ be the uniform probability on a disc of radius $r$ in the row, $x=\varphi(h)/\Var(\varphi(h))^{1/2}$, $F=\one\{x\ge\lambda\}$ and $v=e^{ax-a^2/2}$, so $\|v\|^2=e^{a^2}$. Let $\rho$ be the correlation of $x$ and the same variable at the time distance $2T$. The function $e^{-TH}v$ is $e^{a\hat x-a^2\rho/2}$, where $\hat x$ is Gaussian with the variance $\rho$, and in \eqref{rare:bound} its covariance with $x$ is $\rho$. So the left side of \eqref{rare:bound} is $e^{a^2\rho}\,\Pp(x\ge\lambda-2a\rho)$. For $a=\lambda/(2\rho)$ this is $\frac12\exp\big(-\lambda^2(1-\rho)/(4\rho^2)\big)\|v\|^2$, and $1-\rho\le C'T/r$ without a mass. Take $M=1$, $l=C\log r$, $T=8l$ and $\lambda^2=4Cl^3$ with the constant $C$ in \eqref{rare:bound}. For $r\to\infty$ the left side is about $\frac12\|v\|^2$. The right side is at most $(e^{-\lambda^2/4}+e^{-cl})\|v\|^2$, and this is much smaller.
+
+\begin{corollary}\label{rare:states}
+There are $C,c>0$ with the following property. Let $r\ge2$, $h\ge0$, $s\ge C(h+\log r)^9$, and let $0\le F\le1$ be a function of the spins in a slab of radius $r$ and height $h$ with $\E[F]\le e^{-s}$. We write $\|F\|_{[t]}$ for the smallest number with $\E[F\,|(e^{-tH}v)(\sigma_{(0)})|^2]^{1/2}\le\|F\|_{[t]}\|v\|$ for all $v\in L^2(\pi)$. If $F$ is a function of the row at time $0$, this is the norm $\|F^{1/2}e^{-tH}\|$. Then
+\begin{enumerate}
+\item $\|F\|_{[t]}\le e^{-cs^{2/9}}$ for $t\ge s^{1/9}$, and $\|F\|_{[t]}\le e^{-c\,t\,s^{1/9}}$ for $0\le t\le s^{1/9}$.
+\item Let $y>0$. If $s\ge s_0(y)$, then $\E[F\,|f(\sigma_{(0)})|^2]\le e^{-2cs^{2/9}}\|f\|^2$ for all $f\in L^2(\pi)$ with energies at most $y$.
+\item Let $f$ and $s\ge s_0(y)$ be as in (ii), let $N\subset Q_r(0)$ be a set in the row at time $0$, and let $w$ arise from $f$ by finitely many steps of two kinds: a conditional expectation $E_X$ with $X\subset N$, and a multiplication with a function of the spins on $N$ of absolute value at most one. The number of the steps does not matter. Let $\mathcal B$ be an event for the spins on $N$ with $\Pp(\mathcal B)\le e^{-s}$. Then $\|\one_{\mathcal B}w\|\le e^{-cs^{2/9}}\|f\|$.
+\item Let $k\ge1$. Statements (i) to (iii) hold for $k$ independent copies of the system too, that is, on $L^2(\pi)^{\otimes k}$ with $H_1+\dots+H_k$ in place of $H$ and with the product of the vacuum laws, for functions $F$ of the spins in $k$ slabs of radius $r$ and height $h$, one in each copy, if $s\ge C(h+\log(kr))^9$. The constants do \emph{not} depend on $k$. In (ii) $y$ is a bound for the sum of the energies.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) By the Markov property and Jensen's inequality $|(e^{-TH}w)(\sigma_{(0)})|^2\le\E[|w(\sigma_{(-T)})|^2\mid\sigma_{(0)}]$. Given the row at time $0$, the row at time $-T$ and the spins in the slab are independent. So $\E[F\,|(e^{-TH}w)(\sigma_{(0)})|^2]\le\E[F\,|w(\sigma_{(-T)})|^2]$. With $w=e^{-TH}v$ the theorem bounds $\|F\|_{[2T]}^2$. Take $l=M$ equal to the integer part of $c_1s^{1/9}$ with a small $c_1$, and $T$ the smallest time $\ge8l$. If $C$ in the condition on $s$ is large, then $l\ge C\log r$ and $h\le l$. The exponent $Cl^3M^6$ is at most $\frac s2$, and $2T\le s^{1/9}$. This gives the first claim. The second one is trivial for $t=0$. For $t>0$ we may assume that $v$ is orthogonal to the kernel of the transfer operator. Let $t_1$ be the smallest time $\ge s^{1/9}$. From this subspace to $L^2(\Pp)$ the operators $v\mapsto F^{1/2}\cdot(e^{-zH}v)(\sigma_{(0)})$ are bounded by one, analytic for $0<\operatorname{Re}z<t_1$ and strongly continuous on the closed strip. For $\operatorname{Re}z=t_1$ the norm is at most $e^{-cs^{2/9}}$. The three lines theorem gives the claim. (It holds for all real $t$ in the strip.)
+
+(ii) Write $f=e^{-tH}e^{tH}f$ with $t$ the smallest time $\ge s^{1/9}$. Then $\|e^{tH}f\|\le e^{yt}\|f\|$, and $yt$ is small compared with $s^{2/9}$, if $s\ge s_0(y)$.
+
+(iii) Let $g\ge0$ be a function on $N$. If $w=\phi w'$ with $|\phi|\le1$, then $\E[g|w|^2]\le\E[g|w'|^2]$. If $w=E_Xw'$, then $\E[g|w|^2]\le\E[g\,E_X|w'|^2]=\E[(E_Xg)|w'|^2]$, and $E_Xg$ is a function of the spins on $X\subset N$. So $\|\one_{\mathcal B}w\|^2\le\E[F|f|^2]$, where $F$ arises from $\one_{\mathcal B}$ by some of the conditional expectations $E_X$. This is a function on $N$ with $0\le F\le1$ and $\E[F]=\Pp(\mathcal B)$. Now use (ii). (iv) See Appendix~\ref{app:rare-proof}.
+\end{proof}
+
+So conditional expectations do not matter at all: they do not change the mean in the vacuum.
+
+
+Theorem~\ref{rare:main} and Corollary~\ref{rare:states}(iv) are proved in Appendix~\ref{app:rare-proof}, immediately following the multi-source current estimates (Appendix~\ref{sec:several}) and the two-copy wrong-phase norm bound (Appendix~\ref{sec:two}).
+
+\subsection{Clusters, boosts, and proof of Theorem~\ref{thm:main}}\label{sec:end0}
+To apply the scattering framework of \cite{PartTwo}, we need four lattice inputs on states of energy at most $y$: (a) spatial decoupling of distant regions even when spins are pinned on one or two lattice rows, so that products of localized vectors behave like independent copies; (b) a decomposition of every bounded-energy state into finitely many localized balls surrounded by an empty collar where the state looks like the vacuum; (c) finite-dimensional approximation of distant correlations (finite readings); and (d) additivity of energy, momentum, and Lorentz boosts across well-separated clusters, together with control of long-time propagation.
+
+Corollary~\ref{rare:states} bridges the gap between the vacuum and bounded-energy states. Conditional expectations preserve vacuum expectations, so we only need pinned regions to decouple outside an event of probability at most $e^{-s}$ in the vacuum, which bounded-energy states suppress by $e^{-2cs^{2/9}}$. In Appendix~\ref{app:clusters}, we use this principle to prove mixing in total variation (Lemma~\ref{clu0:vacuum}), locality for states and smoothed vectors (Proposition~\ref{clu0:local} and Corollary~\ref{clu0:ql}), product maps to independent copies (Proposition~\ref{clu0:products}), and few-ball collars (Theorem~\ref{balls:main} and Corollary~\ref{balls:collars}), each with stretched-exponential errors $\exp(-c d^{\,\alpha})$, alongside finite readings with polynomial precision in the time step (Lemma~\ref{read0:readings}). In Appendix~\ref{app:boosts}, we adapt the cluster boosts of \cite[Section~II.4]{PartTwo} to these stretched-exponential errors (Appendix~\ref{sec:boosts0}), replace the single-step long-time localization bound by steps of length at most one whose errors add linearly (Lemma~\ref{use:propagation}), and verify the asymptotic-velocity and slow-state theorems of \cite[Sections~II.5--II.6]{PartTwo} (Appendices~\ref{use:five}--\ref{use:six}). We now combine these estimates to prove Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The following table lists all places in Sections~II.2 to~II.6 of \cite{PartTwo} where the model enters directly. Everything else in these sections is deduced from earlier statements in them, from the representation of the Poincar\'e group, or from the polynomials of Lemma~II.2.3, which do not depend on the model.
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Place in \cite{PartTwo} & Here\\
+\midrule
+The limit, its symmetries, the vacuum, the mass gap, also for the lattice row & Theorem~\ref{pure:limit}, Corollary~\ref{pure:gap}\\
+Lemmas~II.2.1 and~II.2.2, for all values of the pins & The first one is false here. A distant sphere of minus spins changes the law inside, whatever its distance is. We do not claim the second one. Lemma~\ref{clu0:vacuum} holds for most pins in the vacuum, and by Corollary~\ref{rare:states} this is enough. The uses of the two lemmas are contained in the rows below\\
+Lemma~II.3.1 & Proposition~\ref{clu0:local} for states, Corollary~\ref{clu0:ql} for all vectors\\
+Proposition~II.3.3, with Lemma~II.3.2 & Corollary~\ref{balls:collars}, with Theorem~\ref{balls:main}\\
+Proposition~II.3.4 & Proposition~\ref{clu0:products}\\
+Lemma~II.2.4 on finite readings & Lemma~\ref{read0:readings}\\
+Section~II.4: Lemma~II.4.1, the map $\mathcal J$, Propositions~II.4.2 and~II.4.3 & Section~\ref{sec:boosts0}\\
+Proposition~II.4.4 & Lemma~\ref{use:propagation}\\
+Section~II.5: small motions, grids, seeds, large velocities, Proposition~II.5.21 & Section~\ref{use:five}\\
+Sections~II.6.1 and~II.6 & Section~\ref{use:six}\\
+The translations in the proof of Lemma~II.6.14 & translations of the lattice or of the limit theory, no change\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the estimates of Sections~II.2 to~II.4 are used only in the forms that are listed here. With these forms, and with the conventions of Section~\ref{sec:uses0}, the results of Sections~II.5 and~II.6 hold for the theory of Theorem~\ref{thm:limit}, in particular Theorems~II.5.23 and~II.6.15 and Corollaries~II.5.24 and~II.6.16. By Theorem~II.6.15 every slow vector is a particle state, and by Theorem~II.5.23 $\cH=\operatorname{Ran}\Omega_+=\operatorname{Ran}\Omega_-$. By Corollary~II.5.24 $M$ has no singular continuous spectrum, and by Corollary~II.6.16 the masses of the particles, counted with multiplicity, accumulate only at sums of at least two of them. It remains to consider the gap. By Theorem~\ref{pure:limit} $\cH\ne\C\Omega$, so by completeness there are particles. Let $m_1$ be the infimum of their masses. All masses are at least $m>0$, so a sum of two of them is at least $2m_1>m_1$. Hence the masses do not accumulate at $m_1$, and $m_1$ is the mass of a particle. A state of two or more particles has a mass of at least $2m_1$. So by completeness $M\ge m_1$ on $\cH\ominus\C\Omega$, and $m=m_1$.
+\end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+
+With Theorems~\ref{thm:limit}--\ref{thm:main}, we close the last massive scaling regime of translation-invariant pure states for the three-dimensional nearest-neighbor Ising model. One geometric fact in three dimensions drives both the mass-gap construction and the completeness proof. Reversing the magnetization inside a ball of radius $L$ costs a surface energy of order $L^2$. In Appendices~\ref{sec:order} and~\ref{sec:tilt}, we use that cost to suppress wrong-phase blocks and sparse patch families of spatial dimension $a<2$ (Theorem~\ref{tilt:many}).
+
+In Appendices~\ref{sec:several} and~\ref{sec:two}, we rely on the same bound $a<2$ in Proposition~\ref{several:boxes} and in the two-copy wrong-phase estimate. Here our method stops in two dimensions without a field. In two space-time dimensions, a domain wall is a one-dimensional curve: two walls enclosing arbitrarily many distant boxes along a row have bounded energy, so the multi-box estimate fails and excitations consist of kinks (pairs of walls). Adding a nonzero magnetic field restores confinement and asymptotic completeness in two dimensions \cite{PartSix}.
+
+We record four open problems about the ordered scaling limit $X$.
+
+\begin{conjecture}[Bound states below the two-particle threshold]\label{conj:bound}
+The mass operator $M$ of the ordered scaling limit $X$ of Theorem~\ref{thm:limit} has at least one discrete eigenvalue strictly inside $(m,2m)$.
+\end{conjecture}
+
+By Theorem~\ref{thm:main}, the spectrum of $M$ in $(m,2m)$ consists purely of discrete eigenvalues of finite multiplicity, accumulating at most at $2m$. Without spin-flip symmetry, cubic interactions are allowed. Analogous bound states below $2m$ were proved in weakly coupled $\phi^4_2$ \cite{Imbrie,Koch}, and both Bethe--Salpeter calculations and Monte Carlo data point to bound states below $2m$ in ordered three-dimensional Ising systems \cite{Caselle}.
+
+\begin{conjecture}[Scaling limit of the correlation length]\label{conj:xi}
+As $\beta\downarrow\beta_c$, the ratio $\xi(\beta)/R(\beta)$ converges to $1/m$, where $m>0$ is the mass gap of the limiting quantum field theory of Theorems~\ref{thm:limit} and~\ref{thm:main}. In particular, $t\mapsto\xi(\beta_c+t)$ is regularly varying at $t=0$ with index $-1/(3-E)$.
+\end{conjecture}
+
+In Theorem~\ref{thm:lattice} we already proved $c\,R(\beta)\le \xi(\beta)\le C\,R(\beta)$, together with the limits of $\mathsf b_R m(\beta)$ and $(\mathsf b_R^2/R^3)\chi(\beta)$. Proving $\xi(\beta)/R(\beta)\to 1/m$ would tie the lattice decay rate directly to the lightest particle mass $m$ of Theorem~\ref{thm:main}.
+
+\begin{question}[Multiplicity of the lightest particle and nontrivial scattering]\label{q:mult}
+Does the mass-$m$ eigenspace of $M$ carry a single irreducible representation of the connected Poincar\'e group, and do two lightest particles scatter nontrivially ($\Omega_+^*\Omega_-\neq\mathrm{Id}$)?
+\end{question}
+
+Above $T_c$, we proved nontrivial two-particle scattering in \cite{Goel223} using spin-flip symmetry and random currents. Below $T_c$ at zero field, we do not know whether the lightest particle is unique or whether $\Omega_+^*\Omega_-\neq\mathrm{Id}$.
+
+\begin{question}[Hypercontractivity and sharp rare-event decay]\label{q:hyper}
+Does the ordered scaling limit fail to be hypercontractive, and what is the optimal exponent replacing $2/9$ in Corollary~\ref{rare:states}?
+\end{question}
+
+Heuristically, a wrong-phase droplet of radius $L$ has vacuum probability around $e^{-cL^2}$, yet once formed it should persist for time $T$ with probability around $e^{-CLT}$. For large $L$, this exceeds any fixed power of $e^{-cL^2}$ and suggests that hypercontractivity fails. We do not know how far the exponent $2/9$ in Corollary~\ref{rare:states} can be sharpened.
+
+
+\appendix
+
+\section{Random currents, energy response, and order at the correlation scale}\label{app:part1-order}
+\noindent\emph{Conventions:} Throughout Appendices~\ref{near9:currents} and~\ref{sec:joining}, lengths are in lattice steps; in Appendix~\ref{sec:order}, after the opening statement, lengths are in units of $r=\lfloor c_0 N(\beta_c+2t)\rfloor$ lattice steps. Here $p=2\Delta$ and $m$ or $m(\beta)$ denotes the spontaneous magnetization (see Table~\ref{tab:notation}).
+
 \subsection{Random currents}\label{near9:currents}
-We use random currents as in \cite{Therm,Ordered}. We recall the notions that occur below. For a finite graph $F$ with couplings $\ge0$ and without a field, a subgraph $J$ and a site $z$ let
+We use random currents as in \cite{Ordered,Therm}. We recall the notions that occur below. For a finite graph $F$ with couplings $\ge0$ and without a field, a subgraph $J$ and a site $z$ let
 \[
  E_m(z)=\{x:\ 2m\le|x-z|\le6m\}
 \]
@@ -213,7 +482,31 @@ be the \emph{band} of radius $m$ about $z$, and $V_m=V_{E_m(z)}$ the uniform pro
 \end{enumerate}
 Here $G_F$ may be replaced by the pair function of a graph that is homogeneous only near $z$, with an arbitrary exterior. This is Lemma~\ref{join:transfer} and Lemma~\ref{join:tail}.
 
-\section{The energy feels everything that a pair of spins feels}\label{sec:joining}
+
+\subsection{Notation and length units across the appendices}\label{sec:notation-guide}
+Because the lattice-scale mass-gap proofs and the row-level scattering proofs operate at different scales, a few symbols change meaning between appendices and lengths switch between lattice steps and units of $R(\beta)$. Table~\ref{tab:notation} summarizes these conventions. Throughout the row-level sections (Section~\ref{sec:rare-and-end} and Appendices~\ref{sec:two}--\ref{app:boosts}), a \emph{row} is the plane of lattice sites at a given time, space and rows are tiled into unit cubes and squares (called \emph{tiles}), and for a union $A$ of tiles in a row, $A^s$ denotes the union of all tiles meeting the $s$-neighborhood of $A$ (if $A$ and $B$ have distance $d$, then $A^s$ and $B^s$ have distance at least $d-2s-2$, with the additive shift absorbed into constants). From Section~\ref{sec:rare-and-end} onward, a \emph{state} can also mean a vector of bounded energy (as in \cite{PartTwo}), not only a probability measure. Numbered constants such as $C_7$ stay fixed within the section where they are introduced, while the same symbol may be reused in another section. (In some cited papers, the sum over the cube in $A_r$ is divided by $r^3$, which changes constants only.)
+
+\begin{table}[t]
+\centering
+\small
+\caption{Length units and recurring symbols across the paper and appendices.}
+\label{tab:notation}
+\begin{tabular}{@{}p{0.14\textwidth}p{0.39\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Symbol / item & Lattice scale (Sec.~\ref{ring3:near}, App.~\ref{app:part1-order}, \ref{app:part1-gap}, \ref{sec:several}) & Scaling-limit \& particle scale (Sec.~\ref{limit3:unit}--\ref{sec:discussion}, App.~\ref{sec:two}--\ref{app:boosts}) \\
+\midrule
+Length unit & Lattice steps (or units of $r=\lfloor c_0 N\rfloor$ in App.~\ref{sec:order}) & Units of $R=R(\beta)$ lattice steps ($R^{-1}\Z^3$) \\
+$m$, $m(\beta)$ & $m$ or $m(\beta)$ magnetization; band radius in $E_m(z)$ (App.~\ref{near9:currents}, \ref{sec:joining}) & Always $m(\beta)$ for magnetization; bare $m$ is mass gap (Thm.~\ref{thm:main}, Sec.~\ref{sec:rare-and-end}--\ref{sec:discussion}, App.~\ref{sec:uses0}) or box/patch count (App.~\ref{sec:two}--\ref{sec:clu0}) \\
+$p$, $p_\pm$ & $p=2\Delta\in(1,\frac32)$, with $1<p_-<p<p_+<\frac32$ & $p$ denotes $p_-\in(1,\frac32)$ from App.~\ref{sec:two} onward (as in \cite{PartEight}) \\
+$H$, $H_R$ & Large sparsity parameter or $H(\beta)=A/m(\beta)^2$ (App.~\ref{app:part1-order}--\ref{app:part1-gap}); graph/matrix (App.~\ref{sec:several}, \ref{sec:two}) & Row transfer generator $H=H_R\ge 0$ (Cor.~\ref{pure:gap}) and limit Hamiltonian \\
+$N$, $M$ & $N=N(\beta)$ first non-critical scale; $\mathsf M$ field mean & Pin set $N$ (fixed spins; Sec.~\ref{sec:rare}, App.~\ref{app:rare-proof}, \ref{sec:clu0}); mass operator $M$ (Thm.~\ref{thm:main}) or integer cutoff $M\ge 1$ (Thm.~\ref{rare:main}) \\
+Patch & Site $z_i$ with probability $\pi_i$ on $Q_{4r}(z_i)$ (App.~\ref{sec:tilt}) & Nonempty site set $b\subset Q_\rho(x)$, $\frac1R\le\rho\le\rho_0$ (App.~\ref{two:setting} onward) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{The energy feels everything that a pair of spins feels}\label{sec:joining}
 In this section lengths are in lattice steps and distances are in the maximum norm. Let $\beta\ge\beta_c$ be close to $\beta_c$ and $N=N(\beta)$ the first scale at which the pair function without a field differs from the critical one by the factor $1+\delta$, as in \cite[(2.1)]{Ordered}, and $N(\beta_c)=\infty$. Let $G$ be the pair function of the state with free boundary, $G_c$ the critical one, and let $A_r$, $d_r$, $E$, $p$ be the critical numbers of \cite{Hot}: $G_c(x)\asymp A_{|x|}$, and $d_r$ is the second norm of the prediction of a bond from the distance $r$. We have $c(r/u)^{p_-}\le A_u/A_r\le C(r/u)^{p_+}$ for $1\le u\le r$, with $1<p_-<p<p_+<\frac32$.
 
 A \emph{graph} is a finite graph with couplings $\ge0$ and without a field. A boundary with plus spins, or a field, is described by further vertices (ghosts). We call a graph $F$ \emph{homogeneous in $Q_R(z)$}, if it contains the sites of $Q_R(z)$, and if its bonds with an endpoint in $Q_{R-1}(z)$ are exactly the bonds between nearest neighbors, with the coupling $\beta$. There is no condition on the rest of $F$. For a subgraph $J$ of $F$ let $G_J(a,b)=\langle\sigma_a\sigma_b\rangle_J$, extended linearly to measures. Let $W_J(a,b)(dD)$ be the law of the component $D$ of $a$ in the sum of a current with the sources $a,b$ and one without sources, multiplied by $G_J(a,b)$, and $M_J(a,b;a',b')=\int W_J(a,b)(dD)\,G_{J-D}(a',b')$, as in \cite[(1.6)]{Therm}. By the switching lemma
@@ -249,7 +542,7 @@ If the spin $s$ describes a tilt that acts at many places, $1-\mathsf p$ is expo
 
 The rest of the section is the proof. It is the proof of \cite[Proposition~7.4]{Hot}, with three changes: the graph has an arbitrary exterior, the far marks may be ghosts, and the errors are measured in units of $N_1N_2$, or of $\mathsf p(1-\mathsf p)A_r$. A comparison with an arbitrary exterior is also proved in \cite[Appendix~A]{LowTemp}. There a power of $r$ with a small exponent is lost.
 
-\subsection{Estimates in the homogeneous cube}
+\subsubsection{Estimates in the homogeneous cube}
 Let $\Lambda=Q_{C_2r-1}(z)$. We choose $c_0$ so small that $C_2r\le c_\star N$ with the number $c_\star$ of \cite[Theorem~2.5]{Ordered}.
 \begin{enumerate}
 \item[(J1)] For sites $v\ne w$ in $Q_{100r}(z)$ we have $|G_F(v,w)-G(v-w)|\le CA_{C_2r}$. Indeed let $G^{\rm f}$ be the pair function in $\Lambda$ with a free boundary, and $G^+$ the mean of $\sigma_v\sigma_w$ in $\Lambda$ with plus spins outside. By Griffiths' inequality $G^{\rm f}\le G_F\le G^+$, since $G^+$ is the result of raising all couplings between vertices outside of $\Lambda$ to infinity, and also $G^{\rm f}\le G\le G^+$. By the inequality of Griffiths, Hurst and Sherman $G^+-G^{\rm f}$ is at most the product of the two means with plus spins outside, and these are at most $CA_{C_2r}^{1/2}$ by \cite[Theorem~2.5(i)]{Ordered}. So if $C_2$ is large in terms of $\delta$, then for $1\le|v-w|\le200r$
@@ -282,7 +575,7 @@ because $A_{C_2r}\le CA_m\le C(u/m)^{p_-}A_u$. The first term is the one in \cit
 \emph{3. The rest} of these proofs concerns finite graphs and does not use the distance of the boundary.
 \end{proof}
 
-\subsection{Far marks}
+\subsubsection{Far marks}
 \begin{lemma}\label{join:rows}
 There are $\kappa>0$, $r_0$ and $C$ such that for $r_0\le r\le c_0N$, for $F$ homogeneous in $Q_{C_2r}(z)$, and for every finite measure $\alpha\ge0$ on vertices of $F$ outside of $Q_{2r}(z)$, with $S=\sum_a\alpha(a)\sigma_a$ and $N_\alpha=G_F(V,\alpha)$:
 \begin{enumerate}
@@ -338,7 +631,7 @@ where on the right $X,X'$ are samples for $F-D$, and are zero on $D$. Let $\one_
 in absolute value, by \eqref{join:two2}. So the left side is at most $C\mathsf p(1-\mathsf p)(C'A_r)^{1/2}e^{C|\mathcal I|}$. For $\Phi=1$ this is the first claim, and in general the second one follows by Markov's inequality.
 \end{proof}
 
-\subsection{The bond and two near spins}
+\subsubsection{The bond and two near spins}
 \begin{lemma}\label{join:bond}
 Let $s\le r$. Let $Y=X_{\pi_1}X_{\pi_2}$ be a product of two positive smooth averages of spins with total weight one, in disjoint balls of the size $s$ in the ball of radius $s$ about $z$, with fixed profiles. For large $s$ and $r/s$ there is $b>0$ of the order $A_s/d_s$ with:
 \begin{enumerate}
@@ -356,7 +649,7 @@ For (ii) let first $\mu$ be the law of the homogeneous lattice with the state $\
 So $\Cov_F(B_e,X)$ differs from $\Cov_\mu(B_e,X)$ by at most $C\epsilon_2\|u\|_2\|X\|_2\le C\epsilon_2d_rA_r$. If $C_2$ is large, this is at most $\frac12c_4d_rA_r$. By (i) the covariance of $Y-bB_e$ with $X$ is at most $Cbd_r(s/r)^\omega A_r$, and this is small compared with $b\,d_rA_r$ if $r/s$ is large.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{join:main}}
+\subsubsection{Proof of Theorem~\ref{join:main}}
 Let $s=\lfloor rH^{-D_*}\rfloor$ with $D_*=(2C_1+P+1)/\omega+1$. Write $X_\eta=\int\sigma_x\sigma_y\,d\eta$. If $\alpha_1$ or $\alpha_2$ is zero, there is nothing to show. Otherwise $\|S_i\|_2>0$, and $N_i>0$ by \eqref{join:floor}. We may assume that $\Cov_F(S_1S_2,X_\eta)\ge H^{-P}N_1N_2$, or else there is nothing to show. By \eqref{join:cov}, and exchanging the names of $\alpha_1$ and $\alpha_2$ if necessary, the number
 \[
  O=\int\!\!\int M_F(x,a;y,b)\,d\eta(x,y)\,d\alpha_1(a)\,d\alpha_2(b)\quad\text{satisfies}\quad O\ge\tfrac12\Cov_F(S_1S_2,X_\eta)\ge\tfrac12H^{-P}N_1N_2 .
@@ -397,7 +690,7 @@ By the choice of $D_*$ the last term is at most $CH^{-P-1}N_1N_2\le\frac12H^{-P}
 \medskip
 The order of the constants is: $C_2$, $c_0$; then $\epsilon,P,C_1$; then $D_*$ and $C_5=D_*+1$; then $P_1,L$; then the constants of regularity and of the tubes, and $c$ in \eqref{join:joined}; then $H_0$.
 
-\subsection{Proof of Theorem~\ref{join:two}}
+\subsubsection{Proof of Theorem~\ref{join:two}}
 The proof is the same, with the marks $a=s$ and $b=g$, or in the other order. We say what changes. Let $D_*=(P+1)/\omega+1$. We may assume $\Delta(X_\eta)\ge H^{-P}A_r$. By \eqref{join:cov} and \eqref{join:Delta} one of the two orders gives
 \[
  O=\int M_F(x,a;y,b)\,d\eta(x,y)\ge\mathsf p(1-\mathsf p)\,\Delta(X_\eta)\ge\mathsf p(1-\mathsf p)H^{-P}A_r .
@@ -418,14 +711,15 @@ The other steps up to \eqref{join:joined} do not change. In step 3 the function 
 \]
 where $\mathsf s=\lfloor rH^{-D_*}\rfloor$ is the scale of $Y$. As before $O\le C(A_r/d_r)\,2\mathsf p(1-\mathsf p)\Delta(B_e)+C\mathsf p(1-\mathsf p)A_rH^{-P-1}$. Divide by $\mathsf p(1-\mathsf p)$.\qed
 
-\section{Order at the scale of the correlation length}\label{sec:order}
+
+\subsection{Order at the scale of the correlation length}\label{sec:order}
 Let $m(\beta)=\langle\sigma_0\rangle^+_\beta$ be the spontaneous magnetization, $N(\beta)$ the first scale at which one sees that $\beta>\beta_c$, and $A_r$, $d_r$, $W(r)=r^3d_r$ the critical numbers, as in Sections~\ref{ring3:near} and~\ref{limit3:unit}. It is known that $m(\beta)^2\le CA_{N(\beta)}$, and that $m(\beta)^2\ge A_{N(\beta)}N(\beta)^{-o(1)}$ \cite{Ordered}. We remove the last factor.
 
 \begin{theorem}\label{order:main}
 There are $c,C>0$ with $c\,A_{N(\beta)}\le m(\beta)^2\le C\,A_{N(\beta)}$ for all $\beta>\beta_c$ close to $\beta_c$.
 \end{theorem}
 
-\subsection{Setting}\label{order:setting}
+\subsubsection{Setting}\label{order:setting}
 Let $t>0$ be small and $\mathsf J=[\beta_c+t,\beta_c+2t]$. We fix $r=\lfloor c_0N(\beta_c+2t)\rfloor$ with a small constant $c_0$. By Proposition~\ref{limit3:heated}(i) and \eqref{limit3:growth} $N(\beta_c+t)\le CN(\beta_c+2t)$ and $c\le tW(r)\le C$. For all $\beta\in\mathsf J$ the local estimates of \cite[Section~2]{Ordered} hold up to the radius $100\mathsf K_0r$, if $c_0$ is small. Here $\mathsf K_0\ge1000$ is a large constant that is fixed below. From now on lengths are in units of $r$ lattice steps, so that sites are points of $r^{-1}\Z^3$. We write $A=A_r$, $d=d_r$, $W=W(r)$, and $A_\varrho$, $d_\varrho$ for $A_{\varrho r}$, $d_{\varrho r}$. Let $\E_\beta$ be the mean in the plus state, $T_\beta(x,y)$ the covariance of $\sigma_x$ and $\sigma_y$, and
 \[
  H(\beta)=\frac A{m(\beta)^2}\ge c .
@@ -443,7 +737,7 @@ We use the following known facts for $\beta\in\mathsf J$.
 \item If $V$ is a probability measure on a cube of side $L\ge1$ with $V(x)\le\mathsf D(Lr)^{-3}$, then $\Var_\beta\sigma(V)\le C_{\mathsf D}A/L$ and $\sum_yV(y)T_\beta(x,y)\le C_{\mathsf D}A/L$ for all $x$. For $L=1$ this follows from (a). For $L\ge1$ it is \cite[Lemma~3.1]{LowTemp}, with the radii $r$ and $Lr$: there are no other constants in this bound.
 \end{enumerate}
 
-\subsection{The energy feels what a pair of spins feels}\label{order:joinsec}
+\subsubsection{The energy feels what a pair of spins feels}\label{order:joinsec}
 Let $F$ be a finite graph with ferromagnetic couplings and without a field. We say that a site $z$ is \emph{intact} in $F$, if $F$ is homogeneous in the cube of radius $\mathsf K_0$ about $z$, as in Section~\ref{sec:joining}: there it consists of the bonds between nearest neighbors with the coupling $\beta\in\mathsf J$, and no other bond of $F$ ends in the interior of this cube. Outside of the cube $F$ is arbitrary. For a finite measure $\alpha\ge0$ on the vertices of $F$ let $\sigma(\alpha)=\sum_a\alpha(a)\sigma_a$, and let $\mathsf n_z(\alpha)=G_F(V_z,\alpha)=\sum_a\alpha(a)\,G_F(V_z,a)$, where $V_z$ is the uniform probability on $Q_1(z)$. This is the size of $\sigma(\alpha)$ as it is seen from $z$.
 
 \begin{proposition}[Theorems~\ref{join:main} and~\ref{join:two}]\label{order:join}
@@ -465,7 +759,7 @@ and the same for $\alpha'$. Then
 \end{proposition}
 Here $\mathsf K_0$ is larger than the constant $C_2$ of these theorems. We use them with the exponent $\frac1{300}$, since $100\varrho\le\mathsf H^{-1/300}$ for large $\mathsf H$. The pair function of each marginal of $\eta$ with itself is at most $CA_\varrho\le\mathsf HA$, and the condition $r\ge\mathsf H^{C_5}$ is assumed here. (In the applications $\mathsf H\le r^{o(1)}$.) In words: from far away the energy at $z$ feels everything that a pair of spins near $z$ feels. For a single site far away from the boundary \eqref{order:floor} fails in our applications: its spin has the second moment one, and $\mathsf n_z$ is of the order $A$ only. We shall use (i) for the ghost and for unit cubes of sites.
 
-\subsection{The inequality of Lebowitz and Pfister}\label{order:lpsec}
+\subsubsection{The inequality of Lebowitz and Pfister}\label{order:lpsec}
 \begin{lemma}\label{order:lp}
 Let $\mu$ and $\mu'$ be Ising laws on a finite graph with the same ferromagnetic couplings and with the fields $h$ and $h'$, $|h'_x|\le h_x$ for all $x$. Then for all sites
 \[
@@ -477,7 +771,7 @@ Let $\mu$ and $\mu'$ be Ising laws on a finite graph with the same ferromagnetic
 \end{proof}
 If $a_x=\mu(\sigma_x)>0$ and $\rho_x=\mu'(\sigma_x)/a_x$, the right side is $a_xa_y|\rho_x-\rho_y|$. These numbers add up along a path without any loss.
 
-\subsection{A block with the wrong magnetization}\label{order:blocksec}
+\subsubsection{A block with the wrong magnetization}\label{order:blocksec}
 The unit cubes $\mathsf p_i=Q_{1/2}(i)$, $i\in10\mathsf K_0\Z^3$ (up to rounding to sites), are called \emph{islands}. For $L\ge100\mathsf K_0$ let $V_L$ be the uniform probability on the sites of all islands that are contained in $Q_L(0)$, and $S_L=\sigma(V_L)$. So $V_L(x)\le C(Lr)^{-3}$, and fact (c) applies. We say that $\beta\in\mathsf J$ is \emph{regular}, if with $H=H(\beta)$
 \begin{equation}\label{order:good}
  \beta-H^{-2}t\in\mathsf J,\qquad m(\beta)\le\Big(1+\frac{c_1}{\log H}\Big)\,m(\beta-H^{-2}t).
@@ -588,7 +882,7 @@ Otherwise there are at least $c\varrho^{-3}L^3$ cells in $Q_{2L}(0)$ with $\bar\
 Here $m^2$ is of the order $A/H$, and $L^2=H^4$. So the last term is negligible. Since $r^3d=W\ge c/t$, we get $\mathsf D'(\beta')\ge\frac ct\,\varrho\,L^2/H$. This proves \eqref{order:gain}.
 \end{proof}
 
-\subsection{The susceptibility}\label{order:chisec}
+\subsubsection{The susceptibility}\label{order:chisec}
 The function $m$ is increasing, so it has a derivative $m'(\beta)$ at almost all $\beta$. By \cite[(3.2)]{Ordered}, for almost all $\beta$ and each bond $e$,
 \begin{equation}\label{order:bondsum}
  \sum_a\Cov^+_\beta(\sigma_a,B_e)\le m'(\beta).
@@ -608,14 +902,14 @@ Let $\pi$ be the uniform probability on $Q_1(0)$, $V=V_L$ with $L=H^2$, and $\ma
 \end{equation}
 If $s(V)\le\frac m2$, then $S_L\le\frac m2$ for one of the two copies. By Proposition~\ref{order:block} this has at most the probability $2H^{-P}$. We sum the last term over the sites $a$ of a unit cube and use H\"older's inequality. The fourth moments of the means over unit cubes are at most $CA^2$, those of $S_L$ at most $Cm^4$, since moments of the free state are bounded by pairings. So the sum is at most $Cr^3A\,m\,H^{-P/4}$ for each cube. There are at most $C\mathsf R^3$ cubes, and for $P=200$ the total is at most $r^3A\,m$.
 
-For the first term let $H_a(x,y)=\Cov^+(\sigma_a,\sigma_x\sigma_y)=M(x,a;y,\mathsf g)+M(y,a;x,\mathsf g)$. By the same proof $H_a^{1/2}$ is a distance in a Hilbert space on the sites. Let $\varrho=H^{-1/200}$. We go from $x_0=x$ to $x_n=v$ in $n\le CL/\varrho$ steps $y_k=x_k-x_{k-1}$ with $|y_k|\le\varrho$. So $H_a(x,v)\le n\sum_kH_a(x_{k-1},x_k)$. Sum over $|a|\le\mathsf R$. In the $k$th term translate all points by $-x_{k-1}+u$, and take the mean over $u\in Q_\varrho(0)$. Since $|x_{k-1}|\le L+1$ and $L+2\le\mathsf R$, the translated site $a$ lies in $Q_{2\mathsf R}(0)$. Hence
+For the first term let $H_a(x,y)=\Cov^+(\sigma_a,\sigma_x\sigma_y)=M(x,a;y,\mathsf g)+M(y,a;x,\mathsf g)$. By the same proof \cite[proof of Lemma~3.1]{Ordered} (using \cite[Corollary~1.3]{DSS} and translation invariance in the infinite-volume limit), $H_a^{1/2}$ is a distance in a Hilbert space on the sites. Let $\varrho=H^{-1/200}$. We go from $x_0=x$ to $x_n=v$ in $n\le CL/\varrho$ steps $y_k=x_k-x_{k-1}$ with $|y_k|\le\varrho$. So $H_a(x,v)\le n\sum_kH_a(x_{k-1},x_k)$. Sum over $|a|\le\mathsf R$. In the $k$th term translate all points by $-x_{k-1}+u$, and take the mean over $u\in Q_\varrho(0)$. Since $|x_{k-1}|\le L+1$ and $L+2\le\mathsf R$, the translated site $a$ lies in $Q_{2\mathsf R}(0)$. Hence
 \[
  \sum_{|a|\le\mathsf R}M(\pi,a;v,\mathsf g)\le n^2\max_{|y|\le\varrho}\ \sum_{|a|\le2\mathsf R}\int H_a(x,x+y)\,\omega(dx)
 \]
 with the uniform probability $\omega$ on $Q_\varrho(0)$. The sites $a\in Q_{10}(0)$ contribute at most $Cr^3A\,m$, since $M(x,a;y,\mathsf g)\le G(x,a)\,m$. The other ones lie in at most $CH^{30}$ unit cubes $B$. For each of them we use Proposition~\ref{order:join}(i) with the counting measure $\alpha$ on $B$ and the unit mass $\alpha'$ at $\mathsf g$, in a large box with plus spins outside in place of the infinite volume, with $\mathsf H=H$ and $q=40$. The condition \eqref{order:floor} holds for large $H$: we have $\mathsf n_z(\alpha)\ge cr^3m^2=cr^3A/H$, since $G\ge m^2$, and the second moment of $\sigma(\alpha)$ is at most $Cr^6A$. For $\mathsf g$ the size is of the order $m=(A/H)^{1/2}$. Since $\mathsf n_z(\alpha)\le Cr^3A$, the sum of the errors is at most $CH^{30-40}\,r^3A\,m$. By \eqref{order:bondsum} and the assumption the sum of the main terms is at most $C\frac Ad\,m'(\beta)\le C\,r^3A\,m\,H$. So the right side is at most $CL^2\varrho^{-2}H\,r^3A\,m\le H^{6}\,r^3A\,m$. Divide \eqref{order:split} by $\frac m2$.
 \end{proof}
 
-\subsection{A cut around the cluster of the boundary}\label{order:cutsec}
+\subsubsection{A cut around the cluster of the boundary}\label{order:cutsec}
 \begin{proposition}\label{order:cut}
 In the situation of Proposition~\ref{order:chi} we have $m(\beta)\,m'(\beta)\ge c\,W\!A\,H^{-1/4}$.
 \end{proposition}
@@ -658,14 +952,18 @@ We use Proposition~\ref{order:join}(i) for unit cubes of sites $a$ and for $\mat
 \]
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{order:main}}\label{order:proof}
+\subsubsection{Proof of Theorem~\ref{order:main}}\label{order:proof}
 The upper bound is known, see (a). For the lower bound let $H(\beta_c+2t)\ge H_0$, otherwise there is nothing to prove, since $A_{N(\beta)}\le CA_r$. So $H(\beta)\ge H_0$ on $\mathsf J$. For almost every regular $\beta$ we have \eqref{order:ode}: if $m'>WmH$, then $mm'>Wm^2H=W\!A$, and otherwise this is Proposition~\ref{order:cut}.
 
 \emph{Most $\beta$ are regular.} For $k\ge k_0$ let $\mathsf J_k=\{\beta\in\mathsf J:\ 2^k\le\log H(\beta)<2^{k+1}\}$, where $2^{k_0}\le\log H_0<2^{k_0+1}$. Let $\beta\in\mathsf J_k$ be not regular. Then either $\beta-H(\beta)^{-2}t\notin\mathsf J$, or $m$ grows on the interval $I_\beta=[\beta-H(\beta)^{-2}t,\beta]$ at least by the factor $1+c_12^{-k-1}$. The length of $I_\beta$ is at most $e^{-2^{k+1}}t$. The first case concerns a set of measure at most $H_0^{-2}t$. In the second case we choose disjoint intervals $I_{\beta_1},I_{\beta_2},\dots$ of this kind, such that the concentric intervals of five times the length cover the set of these $\beta$ (Vitali). Here we leave out those $\beta\in\mathsf J_k$ for which $I_\beta$ is not contained in $\mathsf J_k\cup\mathsf J_{k+1}$. They have distance at most $e^{-2^{k+1}}t$ from the left end of $\mathsf J_k$. On $\mathsf J_k\cup\mathsf J_{k+1}$ the function $\log m$ grows by at most $2^{k+2}$. So the number of the intervals is at most $C2^{k+2}2^{k+1}$, and the $\beta\in\mathsf J_k$ that are not regular have at most the measure $C4^ke^{-2^{k+1}}t$. The sum over $k\ge k_0$ is at most $\frac t4$ for large $H_0$.
 
 \emph{Integration.} Let $\Theta=1/H=m^2/A$. This is an increasing function on $\mathsf J$, and at almost every regular $\beta$ we have $\Theta'=2mm'/A\ge cW\,\Theta^{1/2}\ge\frac ct\Theta^{1/2}$. So $(\Theta^{1/2})'\ge\frac ct$ on a set of measure at least $\frac t2$, and an increasing function grows at least by the integral of its derivative. Hence $\Theta(\beta_c+2t)^{1/2}\ge c$, which is the claim. \qed
 
-\section{A current that meets several sets}\label{sec:meet}
+
+\section{Capacity of long currents and the gap at good temperatures}\label{app:part1-gap}
+\noindent\emph{Conventions:} Lengths in Appendix~\ref{app:part1-gap} are in lattice steps; $p=2\Delta$, $m(\beta)$ is the spontaneous magnetization, and in Appendix~\ref{sec:tilt} a \emph{patch} is a site $z_i$ paired with a probability $\pi_i$ on $Q_{4r}(z_i)$ (see Table~\ref{tab:notation}).
+
+\subsection{A current that meets several sets}\label{sec:meet}
 Let $J$ be a finite graph with couplings $K_e\ge0$. For disjoint sets $U_1,\dots,U_k$ of vertices let $L_i\subset U_i$ be a set that contains all vertices of $U_i$ with neighbors outside of $U_i$, and let $B_i\subset U_i\setminus L_i$. Let $0,x$ be two vertices that are not in any of the sets $U_i\setminus L_i$. Let $W_J$ be the law of the component $\mathcal C$ of $0$ in $\mathsf n_1+\mathsf n_2$, where the currents have the sources $\{0,x\}$ and $\varnothing$, multiplied by $\langle\sigma_0\sigma_x\rangle_J$. Let $\mathsf P_i$ be the probability that $B_i$ and $L_i$ are connected in the sum of two currents without sources on $U_i$, where $L_i$ is identified to one vertex.
 
 \begin{lemma}\label{meet:several}
@@ -694,7 +992,8 @@ where $\Psi_D\ge0$ does not depend on $\sigma,\sigma'$, and $Z_{i,D}$ is the par
 \emph{4. The lower bound.} By \eqref{meet:sum} and the Cauchy--Schwarz inequality the square of $\mathcal N_i(\sigma,\sigma')$ is at most $\mathcal N_i(\sigma,\sigma)\,\mathcal N_i(\sigma',\sigma')$. So it is enough to show $\mathcal M_i(\sigma,\sigma)\ge0$. Explore the components of the vertices of $B_i$ one after the other, until one of them is connected to $L_i$. The components explored before do not meet $L_i$, so their weights are positive and do not depend on $\sigma$. Hence $\mathcal M_i(\sigma,\sigma)$ is a sum with positive weights of the numbers $\mathcal M'(\sigma,\sigma)$ for one vertex $y$ and the graph $U_i\setminus D'$, where $D'$ is the union of the components explored before. By the switching lemma $\mathcal M'(\sigma,\sigma)=Z'(\sigma)^2\,(\langle X_y\rangle'_\sigma)^2$: if $y$ is connected to $a\in L_i$, move a path from $y$ to $a$ from one current to the other. This changes the sources of both currents at $a$, and the sign $\sigma_a^2=1$ does not change.
 \end{proof}
 
-\section{Capacity of a long current, and the gap}\label{sec:capacity}
+
+\subsection{Capacity of a long current, and the gap}\label{sec:capacity}
 Lengths are in lattice steps, $\beta>\beta_c$ is close to $\beta_c$, and $N=N(\beta)$, $A_r$, $G_J$, $W_J$ are as in Section~\ref{sec:joining}. Let $c_1>0$ be a small absolute constant and $r\le c_1N$. We take $c_1\le c_0$ and $40\,\ell_0(C_2+20)c_1\le c_\star$, with the numbers $c_0$ and $C_2$ of Theorems~\ref{join:main} and~\ref{join:two}, the number $c_\star$ of Proposition~\ref{near9:local}, and the absolute constant $\ell_0\ge2$ in the proof of Lemma~\ref{tilt:shell}. Let $\mathbb F$ be a finite cube of the homogeneous lattice with the coupling $\beta$ and a free boundary, so large in terms of $\beta$ and of the site $x$ below that it is admissible at all centres in $Q_{|x|+20r}(0)$, as in \cite[Section~3]{LowTemp}. For a set $T$ of sites let $1/\operatorname{cap}(T)$ be the minimum of $G_{\mathbb F}(\pi,\pi)$ over the probabilities $\pi$ on $T$, and $\operatorname{cap}(\varnothing)=0$. Let $D$ be the component of $0$ in a \emph{single} current with the sources $0$ and $x$ on $\mathbb F$, and $\Pr^{0x}$ its law. We cut the lattice into cubes of side $r$, the \emph{cells}. A cell is \emph{visited} if $D$ meets it. For $c>0$ a visited cell is \emph{deficient} if the part of $D$ in the concentric cube of side $7r$ has a capacity less than $c/A_r$.
 
 \begin{proposition}\label{cap:main}
@@ -705,7 +1004,7 @@ For every $P\ge1$ there are $c>0$ and $r_0$ with the following property. Let $r_
 \end{proposition}
 This is \cite[Lemma~3.10]{LowTemp} with constants. There the cells are smaller than $N$ by a power of $N$, there are a multiple of $\log r$ bands around each marked site, and the bound is $r^{-Pk}$. The number of bands was needed to pay for the $r^{3k}$ choices of the marked sites and for a factor $(Cr^2)^k$ that comes from the boundaries of the cells. We mark small cubes in place of sites, and we use Lemma~\ref{meet:several} in place of the boundary sum. Then a constant number of bands is enough.
 
-\subsection{Marks and bands}
+\subsubsection{Marks and bands}
 Let $K$ be a large number and $\kappa_1$ a small power of $2$. Put $\varrho_0=2^{-18(K+2)}\kappa_1r$. For a site $y$ let $B(y)=Q_{\varrho_0}(y)$. Around each $y$ we take the $K$ bands $E_v(y)=\{2v\le|z-y|\le6v\}$ with
 \[
  v=2^{18j}\varrho_0,\quad j=2,\dots,K+1,\qquad\text{so that}\quad2^{36}\varrho_0\le v\le2^{-18}\kappa_1r .
@@ -777,7 +1076,7 @@ Let $B=P+40$, and take $\kappa_1$ and $K_0$ from Lemma~\ref{cap:single}. If all 
 if $K\ge K_0$ is large in terms of $\kappa_1$. Now $K$ is fixed, and $c$ and $r_0$ depend on $P$ only.
 \end{proof}
 
-\subsection{Many cells with a large capacity}
+\subsubsection{Many cells with a large capacity}
 For $H\ge1$ we call a finite family of sites $z_1,\dots,z_n$ \emph{sparse}, with the constant $H$, if their mutual distances are at least $Hr$ and
 \begin{equation}\label{cap:sparse}
  \#\{i:\ z_i\in Q_R(y)\}\le C_0\big(1+R/(Hr)\big)\qquad\text{for all }R\ge1\text{ and all sites }y,
@@ -795,7 +1094,7 @@ We may assume that $d$ is large. Call two cells neighbors if they touch. $D$ con
 \emph{2. Large content.} If the content is at least $\delta d$, then there is a set $\mathcal V\subset\mathcal W$ of at least $\delta d$ cells such that every dyadic cube with a side of $\ell'\ge1$ cells contains at most $\ell'$ cells of $\mathcal V$. This is the theorem on maximal flows and minimal cuts on the tree of the dyadic cubes, with the capacity $\ell'$ for a cube with this side. All capacities are integers, so there is a maximal flow with integer values. Order the cells of $\mathcal V$ such that the cells in each dyadic cube follow each other, and keep every $\lceil H\rceil$-th cell. Then a dyadic cube with the side $\ell'$ contains at most $1+\ell'/H$ of them. Every cube $Q_R(y)$ is covered by at most $8$ dyadic cubes with sides of at most $2+4R/r$ cells. This gives \eqref{cap:sparse} for the centres. At last take away the cells close to $0$ and $x$, and choose a subset with mutual distances of at least $Hr$. By \eqref{cap:sparse} a fixed fraction remains, that is, at least $(c/H)d-C$ cells.
 \end{proof}
 
-\subsection{The gap}
+\subsubsection{The gap}
 Let $\langle\,\cdot\,\rangle^+$ be the state with plus spins at infinity and $G$ the pair function without a field. For $H\ge1$, $u\ge0$ and $c_5>0$ we consider the following property.
 \begin{equation}\label{cap:tilt}
  \parbox{.86\linewidth}{For all sparse families $z_1,\dots,z_n$ with the constant $H$, and for all probabilities $\pi_i$ on $Q_{4r}(z_i)$ with $G(\pi_i,\pi_i)\le\frac2{c_2}A_r$, we have $\big\langle e^{-uX}\big\rangle^+\le C'e^{-c_5n}$, where $X=\sum_i\sum_z\pi_i(z)\sigma_z$.}
@@ -818,7 +1117,8 @@ We recall the reason. Expose $D$ in the first of two currents on the graph with 
 The sites $z_i$ in Lemma~\ref{cap:many} may be chosen in a finite set $\Lambda_0$ that depends on $x$ and $r$ only, since the path $\gamma$ in its proof ends when it leaves the cube $Q_{|x|}(0)$ for the first time. For each nonempty subset $\mathsf T$ of the union of the cubes $Q_{4r}(z)$, $z\in\Lambda_0$, let $\pi_{\mathsf T}$ be a probability on $\mathsf T$ for which $G(\pi,\pi)$ is minimal. These are finitely many measures, and they do not depend on $\mathbb F$. On the event of Lemma~\ref{cap:many}, with the constant $H$ of \eqref{cap:tilt}, let $\pi_i=\pi_{\mathsf T}$ for $\mathsf T=D\cap Q_{4r}(z_i)$, and $\mathsf b=u\sum_i\pi_i$. On the exceptional event let $\mathsf b=0$. If $\mathbb F$ is large, then $G$ and $G_{\mathbb F}$ are so close to each other on the finite set in question that $G(\pi_i,\pi_i)\le2A_r/c_2$, because there is a probability on $\mathsf T$ with $G_{\mathbb F}(\pi,\pi)\le A_r/c_2$. Moreover, for large $\mathbb F$, $\langle e^{-\sigma(\mathsf b)}\rangle^+_{\mathbb F}\le2\langle e^{-\sigma(\mathsf b)}\rangle^+$ for all of them. Hence $\langle\sigma_0;\sigma_x\rangle^+_{\mathbb F}\le Ce^{-cd}+2C'e^{-c_5n}$ with $n\ge(c/H)d-C$ and $d=|x|/r$. Let $\mathbb F$ increase to the lattice.
 \end{proof}
 
-\section{The tilt, and the gap at good temperatures}\label{sec:tilt}
+
+\subsection{The tilt, and the gap at good temperatures}\label{sec:tilt}
 Let $t=\beta-\beta_c>0$ be small, $N=N(\beta)$, $r=\lfloor c_1N\rfloor$ with the constant of Section~\ref{sec:capacity}, $A=A_r$, $d=d_r$ and $W=r^3d_r$. By Proposition~\ref{limit3:heated}(i) $c\le tW\le C$. Let $m(\beta)=\langle\sigma_0\rangle^+_\beta$. By Theorem~\ref{order:main} $c\,A\le m(\beta)^2\le CA$. For $\beta'\in[\beta_c+\frac t2,\beta]$ the scale $N(\beta')$ lies between $N$ and $CN$, so $m(\beta')^2\ge cA$ too. Let $T_\beta(x)$ be the truncated pair function in the state with plus spins at infinity.
 
 A \emph{family of patches} consists of sites $z_1,\dots,z_n$ and of probabilities $\pi_i$ on $Q_{4r}(z_i)$ with $G_\beta(\pi_i,\pi_i)\le C_3A$. Put $X=\sum_i\sigma(\pi_i)$, $\sigma(\pi)=\sum_x\pi(x)\sigma_x$. Let $1\le a<2$. We consider the conditions
@@ -879,7 +1179,7 @@ The condition $a<2$ is almost optimal. If the patches fill a cube of the lattice
 
 The rest of the section is the proof of Proposition~\ref{tilt:main}. In it $C$ and $c$ may depend on $a$ and $C_4$, but not on $n$, on the family, on $C_3$, $\kappa$, $\delta$ and on $u_0$. We assume $u_0\le1/C_3$. By \eqref{tilt:sum} each site $x$ has at most one centre with $|x-z_i|<Hr/4$.
 
-\subsection{Frame}\label{tilt:frame}
+\subsubsection{Frame}\label{tilt:frame}
 Let $\mathsf J=[\beta-\delta t,\beta]$. For $\beta'\in\mathsf J$ and $|b|\le u$ let $\E_b$ be the mean in the state with the density proportional to $e^{bX}$ with respect to the plus state at $\beta'$, and let $\varphi_{\beta'}(b)=\log\langle e^{bX}\rangle^+_{\beta'}$. Put
 \[
  U_x=\E_u\sigma_x,\qquad V_x=\E_{-u}\sigma_x,\qquad w_x=U_x-V_x,\qquad\rho_x=V_x/U_x,\qquad\Delta(f)=\E_uf-\E_{-u}f .
@@ -916,7 +1216,7 @@ The mean $\E_{-b}[X]$ decreases in $b$. So $\varphi_{\beta'}(-u)=-\int_0^u\E_{-b
 Here $m(\beta')\ge m(\beta-\delta t)$. Take $\frac\kappa2$ in the lemma and $C_3\bar u\le\frac\kappa2$.
 \end{proof}
 
-\subsection{From a patch to a shell around it}
+\subsubsection{From a patch to a shell around it}
 Let $\mathsf R=(C_2+20)r$ and $\mathsf S_i=Q_{10\mathsf R}(z_i)\setminus Q_{5\mathsf R}(z_i)$. We take $H_1$ so large that $H_1r\ge100\mathsf R$.
 \begin{lemma}\label{tilt:shell}
 For every $\vartheta\in(0,\frac1{100})$ there is $C_\vartheta$ such that for all $\beta$ close to $\beta_c$
@@ -938,7 +1238,7 @@ By \cite[(2.2)]{Therm}, which holds for heated couplings \cite[Proposition~2.7]{
 where $B_j$ has the radius $\ell_0^jb$. Now $\Cov_\nu(\sigma_s,Z_{B_j})\le C\mathsf QA^{-1/2}|B_j|^{-1}\sum_{y\in B_j}w_y^{(i)}$. Take the mean over $\mathsf r$. Each site is in $B_j$ for at most $C\ell_0^{2j}$ of the cubes $B$, and only for a part $C\ell_0^jb/\mathsf R$ of the radii. All $B_j$ lie in $\mathsf S_i$. So the mean of $\sum_B|B_j|^{-1}\sum_{y\in B_j}w^{(i)}_y$ is at most $C_\vartheta|\mathsf S_i|^{-1}\sum_{y\in\mathsf S_i}w^{(i)}_y\le C_\vartheta|\mathsf S_i|^{-1}\sum_{y\in\mathsf S_i}w_y$. Divide by $\frac12\mathsf Q$. The remainder is $CA^{1/2}\vartheta^{-2}\vartheta^{10}$.
 \end{proof}
 
-\subsection{Along rays to infinity}
+\subsubsection{Along rays to infinity}
 \begin{lemma}\label{tilt:rays}
 For every $\mathsf H_0\ge1$ that is larger than a constant there is $C(\mathsf H_0)$ such that for all $\beta$ close to $\beta_c$
 \[
@@ -987,7 +1287,7 @@ By Lemmas~\ref{tilt:shell} and~\ref{tilt:rays} the sum in question is at most
 Choose first $\vartheta$, then $\mathsf H_0$, then $\bar u$.
 \end{proof}
 
-\subsection{Good temperatures}
+\subsubsection{Good temperatures}
 \begin{corollary}\label{tilt:dense}
 For every $\epsilon\in(0,1]$ there is $\delta>0$ such that for all small $t_0>0$ every interval $[t_0,(1+\epsilon)t_0]$ contains a $t$ for which $\beta_c+t$ satisfies \eqref{tilt:good}.
 \end{corollary}
@@ -995,128 +1295,14 @@ For every $\epsilon\in(0,1]$ there is $\delta>0$ such that for all small $t_0>0$
 By Theorem~\ref{order:main} $m(\beta_c+(1+\epsilon)t_0)\le C_9m(\beta_c+t_0)$. Cut the interval into $k$ equal parts with $(\frac32)^k>C_9$. In at least one part $m$ grows by at most the factor $\frac32$. Let $t$ be the right end of this part, and $\delta=\epsilon/(2k(1+\epsilon))$. Then $\delta t\le\epsilon t_0/(2k)$ is less than the length of the part.
 \end{proof}
 
-\section{The pure phase in the scaling limit}\label{sec:purelimit}
-We show that the plus state has a scaling limit for $\beta\downarrow\beta_c$, and that this limit has a mass gap. In Section~\ref{sec:tilt} the gap was proved at good temperatures only. We first take the limit along these. It is always the same one. This determines the magnetization at all other temperatures, and then we see that all temperatures are good.
 
-Let $\langle\,\cdot\,\rangle^+=\langle\,\cdot\,\rangle^+_\beta$ be the plus state without a field, $m(\beta)=\langle\sigma_0\rangle^+_\beta$, and $T_\beta(x,y)$ the covariance of $\sigma_x$ and $\sigma_y$ in this state. Let $R=R(\beta)$ be the unit of length from \eqref{limit3:R}, and let $S=R^3/\mathsf b_R$ and $X_R(f)=S^{-1}\sum_xf(x)\sigma_x$ be as in Section~\ref{limit3:unit}. Lengths are in units of $R$ lattice steps. We write $t=\beta-\beta_c$. Let $\Delta$ and $E$ be the scaling dimensions of the spin and of the energy.
+\section{Multi-source currents, two copies, and the rare-events bound}\label{app:rare}
+\noindent\emph{Conventions:} In Appendix~\ref{sec:several}, lengths are in lattice steps and $m(\beta)$ is the spontaneous magnetization. From Appendix~\ref{sec:two} onward, lengths are in units of $R=R(\beta)$ lattice steps, $p$ denotes $p_-\in(1,\frac32)$, $H=H_R$ is the row generator, a \emph{patch} is a nonempty subset $b\subset Q_\rho(x)$, and bare $m$ is an integer count (see Table~\ref{tab:notation}).
 
-\begin{theorem}\label{pure:limit}
-Let $\beta\downarrow\beta_c$. In the plus states without a field the fields $X_R$ converge in law, with all moments, to a random field $X$ on $\R^3$. It is invariant under all Euclidean motions and reflection positive. The quantum field theory that it defines has one vacuum, it has other states, and it has a mass gap in $(0,\infty)$. Moreover there are $\mathsf M,C,c>0$ such that the following holds.
-\begin{enumerate}
-\item $m(\beta)\,\mathsf b_{R(\beta)}\to\mathsf M$, and $\mathsf M$ is the mean of $X$. In particular $m(\beta_c+t)$ is a regularly varying function of $t$ with the index $\Delta/(3-E)$ at $t=0$.
-\item For all $\beta>\beta_c$ close to $\beta_c$ and all sites
-\begin{equation}\label{pure:lattice}
- 0\le T_\beta(x,y)\le\begin{cases}CA_{\max(|x-y|R,1)}&(|x-y|\le1),\\CA_R\,e^{-c|x-y|}&(|x-y|\ge1).\end{cases}
-\end{equation}
-\end{enumerate}
-\end{theorem}
-The minus states converge to $-X$. So there is only one theory of this kind, up to the sign of the field and the choice of the unit of length.
-
-\begin{proof}
-For $0<\delta\le\frac12$ let $\mathcal G_\delta$ be the set of all $\beta$ close to $\beta_c$ with $m(\beta)\le\frac32m(\beta-\delta t)$, as in \eqref{tilt:good}. For $\beta\in\mathcal G_\delta$ \eqref{pure:lattice} holds, with constants that depend on $\delta$: for $|x-y|\ge1$ this is Theorem~\ref{tilt:gap}, since $R(\beta)$ is of the order $N(\beta)$, and at bounded distances we use $T_\beta\le G_\beta$ and \eqref{ring3:pair}. In steps 1 to 3 the number $\delta$ is fixed, and $C,c$ may depend on it. They do not depend on $K$.
-
-\emph{1. Moments.} Let $\beta>\beta_c$ be close to $\beta_c$, not necessarily in $\mathcal G_\delta$. By \cite[Theorem~2.5(i)]{Ordered} $m(\beta)\le CA_R^{1/2}$. In the plus state, and also with every further field, the variance of $X_R(f)$ is at most $S^{-2}\sum_{x,y}|f(x)f(y)|G_\beta(x,y)$ by \cite[Corollary~1.3]{DSS}. So by \eqref{ring3:pair}, for every bounded $f$ with support in a cube of side one
-\begin{equation}\label{pure:moments}
- \big\langle e^{aX_R(f)}\big\rangle^+\le e^{C(|a|+a^2)}\qquad(a\in\R,\ \|f\|_\infty\le1).
-\end{equation}
-The same bound holds in a state with an additional field, if the means of the spins in this cube are at most $CA_R^{1/2}$ in absolute value.
-
-\emph{2. A field on a shell.} Let $\Omega_K$ be the Euclidean ball of radius $K$ about the origin, $K\ge10$, and $\Sigma=\Omega_{2K}\setminus\Omega_K$. We compare three laws.
-\begin{itemize}[leftmargin=*]
-\item $\mathsf P$ is the plus state without a field.
-\item $\mathsf Q$ has the density proportional to $e^{X_R(\one_\Sigma)}$ with respect to $\mathsf P$. This adds the field $1/S$ on the shell $\Sigma$.
-\item $\mathsf B$ has the density proportional to $e^{X_R(\one_\Sigma)}$ with respect to the law $\mu_{2K,R}$ of Section~\ref{limit3:ballsec}, which has the coupling $\beta$ in $\Omega_{2K}$ and $\beta_c$ outside, and no field.
-\end{itemize}
-Let $f_1,\dots,f_\ell$ be bounded functions with support in $\Omega_L$, $1\le L\le\frac K4$, that are continuous outside of a closed set of measure zero. We claim that for $\beta\in\mathcal G_\delta$
-\begin{equation}\label{pure:three}
- \big|\E_{\mathsf P}[X_R(f_1)\cdots X_R(f_\ell)]-\E_{\mathsf B}[X_R(f_1)\cdots X_R(f_\ell)]\big|\le C_fe^{-cK} ,
-\end{equation}
-where $C_f$ depends on $\delta$ and on the $f_i$, but not on $K$ and $\beta$.
-
-\emph{From $\mathsf P$ to $\mathsf Q$.} By the inequality of Griffiths, Hurst and Sherman the covariances in the plus state with an additional field $\ge0$ are at most $T_\beta$. For $x\in\Omega_{K/4}$ and $y\in\Sigma$ the Euclidean distance is at least $\frac34K$, so in the maximum norm $|x-y|\ge\frac25K$. So by \eqref{pure:lattice}
-\[
- 0\le\E_{\mathsf Q}\sigma_x-m(\beta)\le S^{-1}\sum_{y\in\Sigma}T_\beta(x,y)\le CS^{-1}R^3K^3A_Re^{-2cK/5}\le CA_R^{1/2}e^{-cK/3} .
-\]
-For the last step recall that $S$ is of the order $R^3A_R^{1/2}$. By association $\mathsf Q$ dominates $\mathsf P$ stochastically. So there is a coupling of spins $\sigma\le\sigma'$ with these laws, and the fields $X_R(f_i)$ of $\sigma$ and of $\sigma'$ have a difference with the first absolute moment at most $C_fe^{-cK/3}$. All moments are bounded by \eqref{pure:moments}. So by interpolation the second norm of the difference is at most $C_fe^{-cK}$, with a smaller $c$, and by H\"older's inequality so is the difference of the means of the products.
-
-\emph{From $\mathsf Q$ to $\mathsf B$.} Both laws have the coupling $\beta$ on all bonds in $\Omega_{2K}$ and the same field there. Let $\Sigma'$ be the set of the sites with $\frac54K<|x|_2<\frac74K$, and $\Gamma$ a set of sites next to the sphere of radius $\frac32K$ that separates $\Omega_L$ from the outside of $\Sigma'$. Let $V$ be the finite set of the sites outside of $\Sigma'$ that have a neighbor in $\Sigma'$. For each assignment on $V$ the conditional law of the spins in $\Sigma'$ is the same for $\mathsf Q$, for $\mathsf B$, and for the state $\Pp_R$ of Proposition~\ref{ring3:weak}, which has this field everywhere. $\Gamma$ is covered by $CK^2$ cubes of radius one with a distance of at least $\frac K8$ from the outside of $\Sigma'$, if $K$ is large. By Proposition~\ref{ring3:weak} the laws of the spins on $\Gamma$ under $\Pp_R$, given two different assignments on $V$, have a distance of at most $CK^2e^{-\nu K/8}$ in total variation. So this holds for the laws of the spins on $\Gamma$ under $\mathsf Q$ and under $\mathsf B$. Given the spins on $\Gamma$ both laws agree inside of $\Gamma$. So the two laws of the spins on $\Omega_L$ have at most this distance. The moments of the $X_R(f_i)$ under both laws are bounded uniformly in $K$ and $\beta$: let $\rho>0$ be so small that $\rho R\le c\,N(\beta)$ with the constant $c$ in \cite[Theorem~2.5]{Ordered}. For $z\in\Omega_L$ there is no field in $Q_\rho(z)$. So given any spins outside of this cube, the mean of $\sigma_z$ is at most the one for plus spins there in absolute value, which is at most $CA_{\rho R}^{1/2}\le C'A_R^{1/2}$ by \cite[Theorem~2.5(i)]{Ordered}, and \eqref{pure:moments} follows as above. The Cauchy--Schwarz inequality gives \eqref{pure:three}. For small $K$ it holds with a large $C_f$.
-
-\emph{3. Good temperatures.} Let $\beta\downarrow\beta_c$, without any restriction. By Proposition~\ref{limit3:ball} for the ball $\Omega_{2K}$ the moments of $\mu_{2K,R}$ converge, also those with the test $\one_\Sigma$, and by \eqref{limit3:wick} we may expand $e^{X_R(\one_\Sigma)}$ in the numerator and in the denominator, uniformly in $R$. Hence $\E_{\mathsf B}[X_R(f_1)\cdots X_R(f_\ell)]$ converges to a number $\mathsf m_K(f_1,\dots,f_\ell)$. It does not change if all $f_i$ are replaced by $f_i\circ\mathsf U$ with the same $\mathsf U\in O(3)$, since the shell is invariant.
-
-Now let $\beta\downarrow\beta_c$ in $\mathcal G_\delta$. By \eqref{pure:three} the upper and the lower limit of $\E_{\mathsf P}[X_R(f_1)\cdots X_R(f_\ell)]$ differ from $\mathsf m_K(f_1,\dots,f_\ell)$ by at most $C_fe^{-cK}$. Let $K\to\infty$. So this mean converges, and the limit is $\lim_K\mathsf m_K(f_1,\dots,f_\ell)$. It does not depend on $\delta$. For $\ell=1$ and the indicator of a cube of volume one we get, since the number of the sites in it is $R^3(1+o(1))$,
-\begin{equation}\label{pure:good}
- m(\beta)\,\mathsf b_R\to\mathsf M\qquad(\beta\downarrow\beta_c\text{ in }\mathcal G_\delta),
-\end{equation}
-with the same $\mathsf M$ for all $\delta$ for which $\beta_c$ is an accumulation point of $\mathcal G_\delta$. By Theorem~\ref{order:main} $m(\beta)\ge cA_R^{1/2}$, and $\mathsf b_R$ is of the order $A_R^{-1/2}$. So $\mathsf M>0$.
-
-\emph{4. All temperatures.} The function $W$ is regularly varying at infinity with the index $3-E>0$ \cite[Proposition~5.1]{Hot}, and $\mathsf b$ is regularly varying with the index $\Delta$ \cite[Section~4.1]{Hot}. Let $0<\epsilon<1$. By Corollary~\ref{tilt:dense} there is $\delta>0$ such that for all small $t$ there are $t_1\in[t/(1+\epsilon),t]$ and $t_2\in[t,(1+\epsilon)t]$ with $\beta_c+t_i\in\mathcal G_\delta$. Let $R_i=R(\beta_c+t_i)$ and $R=R(\beta_c+t)$. So $R_2\le R\le R_1$. By \eqref{limit3:R} $t_iW(R_i)\to1$, so for $t\to0$ the upper limit of $W(R_1)/W(R_2)=t_2/t_1\,(1+o(1))$ is at most $(1+\epsilon)^2$. By \eqref{limit3:growth} the quotient $R_1/R_2$ is bounded, and by the regular variation its upper limit is at most $\lambda=(1+\epsilon)^{2/(3-E)}$. Since $m$ is increasing by Griffiths' inequality,
-\[
- m(\beta_c+t_1)\,\mathsf b_{R_1}\,\frac{\mathsf b_R}{\mathsf b_{R_1}}\le m(\beta_c+t)\,\mathsf b_R\le m(\beta_c+t_2)\,\mathsf b_{R_2}\,\frac{\mathsf b_R}{\mathsf b_{R_2}} .
-\]
-By \eqref{pure:good} the lower limit of the left side is at least $\mathsf M\lambda^{-\Delta}$, and the upper limit of the right side is at most $\mathsf M\lambda^\Delta$. Let $\epsilon\to0$. This proves $m(\beta)\mathsf b_{R(\beta)}\to\mathsf M$ for $\beta\downarrow\beta_c$ without any restriction. Since $tW(R(\beta_c+t))\to1$, the function $t\mapsto R(\beta_c+t)$ is regularly varying at $0$ with the index $-1/(3-E)$. So $m(\beta_c+t)$ is regularly varying with the index $\Delta/(3-E)$, and (i) is proved, up to the statement that $\mathsf M$ is the mean of $X$.
-
-In particular $m(\beta_c+t)/m(\beta_c+(1-\delta)t)\to(1-\delta)^{-\Delta/(3-E)}$ for every $\delta\in(0,1)$. Fix $\delta_0\in(0,\frac12]$ so small that this limit is less than $\frac32$. Then $\mathcal G_{\delta_0}$ contains all $\beta>\beta_c$ close to $\beta_c$. This proves (ii), and step 3 for $\delta=\delta_0$ proves that all moments converge for $\beta\downarrow\beta_c$.
-
-\emph{5. The limit theory.} The rest is as in the proof of \cite[Theorem~VIII.4.3]{PartEight}, steps 3 and 4. For the growth of the moments \cite[(VIII.4.6)]{PartEight}, for the determination of the laws by them, for the tightness, for the invariance under translations and for the growth conditions of the reconstruction one needs the following facts only. The variance of $X_R(f)$ in every further field is bounded by the sum of $|f(x)f(y)|G_\beta(x,y)$, the means of the spins are at most $CA_R^{1/2}$, and the means of products of spins are not negative. The rotations are contained in step 3. For every Schwartz function $f$ the mean of $X(f)$ is the limit of $m(\beta)\,\mathsf b_R\,R^{-3}\sum_xf(x)$, that is, $\mathsf M\int f$. So $\mathsf M$ is the mean of $X$. The plus state is reflection positive in the coordinate planes, since it is the limit of the states in cubes with plus spins outside. The covariances decay exponentially by \eqref{pure:lattice}, and by association so do those of bounded Lipschitz functions of finitely many smeared fields. So the vacuum is unique and there is a mass gap. There are other states: $\langle\sigma_x\sigma_y\rangle^+\ge cA_{|x-y|R}$ for $0<|x-y|\le1$ by Griffiths' inequality and \eqref{ring3:pair}. So for tests $f\ge0$ with $\int f=1$ on the scale $r$ at positive times $\Cov(X(\theta f),X(f))\ge cr^{-p}-C$ as there, and this is positive for small $r$.
-\end{proof}
-
-\begin{corollary}\label{pure:gap}
-Let $\pi$ be the law of an infinite row in the plus state, that is, of the spins in the plane of the sites with the time zero. Let $H_R\ge0$ be the generator of the reversible Markov chain of the rows on $L^2(\pi)$, as in \cite[Corollary~VIII.4.4]{PartEight}: $e^{-H_R/R}$ is the transfer operator for one step of the lattice. There is $\nu_0>0$ such that for all $\beta>\beta_c$ close to $\beta_c$ all positive energies of the infinite row are at least $\nu_0$: $\langle f,e^{-sH_R}f\rangle\le e^{-\nu_0s}\|f\|^2$ for $s\ge0$ and all $f\in L^2(\pi)$ with mean zero.
-\end{corollary}
-\begin{proof}
-Let $f$ depend on the spins at the sites $x_1,\dots,x_k$ of the row, and let $c_i$ be half of the largest change of $f$ if $\sigma_{x_i}$ is reversed. Then $\sum_ic_i\sigma_{x_i}\pm f$ are increasing functions. Let $e_0$ be the unit vector in the positive time direction. For the row and its translate by $se_0$, $s\in R^{-1}\Z$, association gives, as in \cite[Lemma~3.3]{LowTemp},
-\[
- |\langle f,e^{-sH_R}f\rangle-\langle f\rangle^2|\le\sum_{i,j}c_ic_j\,T_\beta(x_i,x_j+se_0)\le C_fe^{-cs}\qquad(s\ge C_f),
-\]
-with the constant $c$ in \eqref{pure:lattice}. So the spectral measure of $f$ has no mass in $(0,c)$, and no mass at zero if $f$ has the mean zero. This gives the claim for all real $s\ge0$. These functions are dense in $L^2(\pi)$.
-\end{proof}
-
-\begin{corollary}\label{pure:numbers}
-Let $\chi(\beta)=\sum_xT_\beta(0,x)$, with the sum over the lattice, and let $\xi(\beta)$ be the correlation length of the plus state in lattice steps, $1/\xi=-\lim_k\frac1k\log T_\beta(0,ke_1)$. For $\beta\downarrow\beta_c$
-\[
- \frac{\mathsf b_R^2}{R^3}\,\chi(\beta)\to\hat\chi\in(0,\infty)\quad(R=R(\beta)),\qquad c\,R(\beta)\le\xi(\beta)\le C\,R(\beta) .
-\]
-So $\chi(\beta_c+t)$ is a regularly varying function of $t$ with the index $-(3-2\Delta)/(3-E)$ at $t=0$.
-\end{corollary}
-\begin{proof}
-By \eqref{pure:lattice} $\chi\le CR^3A_R$, since $p_+<3$. By Griffiths' inequality and \eqref{ring3:pair} $T_\beta(0,x)=G_\beta(0,x)-m(\beta)^2\ge cA_{|x|R}-CA_R$. By \eqref{ring3:powers} there is a fixed $\epsilon_0>0$ such that this is at least $c'A_R$ for $0<|x|\le\epsilon_0$. So $\chi\ge cR^3A_R$.
-
-Let $L\ge1$, $q=[0,L]^3$ and $\mathsf v_L=\Var X(\one_q)$. By Theorem~\ref{pure:limit} $S^{-2}\sum_{x,y\in q}T_\beta(x,y)\to\mathsf v_L$. By \eqref{pure:lattice} the sum of $T_\beta(x,y)$ over $x\in q$ and all $y\notin q$ is at most $CL^2R^6A_R$: a site $x$ at distance $l\ge1$ from the boundary of $q$ contributes at most $CR^3A_Re^{-cl}$, and every site at most $CR^3A_R$. Since $S^2$ is of the order $R^6A_R$ and $q$ has $L^3R^3(1+o(1))$ sites, the number $S^{-2}R^3\chi=\mathsf b_R^2R^{-3}\chi$ differs from $L^{-3}\mathsf v_L$ by at most $C/L+o(1)$. So its upper and its lower limit differ by at most $2C/L$ for every $L$. This proves the convergence, and $\hat\chi>0$ by the lower bound. The index is $3-2\Delta$ times the index of $R(\beta_c+t)$.
-
-The upper bound for $\xi$ is \eqref{pure:lattice}. For the lower one let $k_0=\lfloor\epsilon_0R\rfloor$ and $k_1=\lfloor k_0/2\rfloor$. By \eqref{tilt:laplace} $e^{-(k_0-k_1)/\xi}\ge T_\beta(k_0e_1)/T_\beta(k_1e_1)\ge c'A_R/(CA_{k_1})\ge c$. So $\xi\ge c(k_0-k_1)$.
-\end{proof}
-
-\begin{corollary}\label{pure:good-all}
-For every $\eta>0$ there is $\delta>0$ such that $m(\beta_c+t)\le(1+\eta)\,m(\beta_c+(1-\delta)t)$ for all sufficiently small $t>0$. So all results of Section~\ref{sec:tilt} for good temperatures hold for all $\beta>\beta_c$ close to $\beta_c$.
-\end{corollary}
-\begin{proof}
-This is Theorem~\ref{pure:limit}(i).
-\end{proof}
-
-\section{Particles: a state cannot see what is rare in the vacuum}\label{sec:parttwo}
-The rest of this paper is the proof of Theorem~\ref{thm:main}. The main new result is Theorem~\ref{rare:main}. Its most important consequence, Corollary~\ref{rare:states}(ii), says the following. (Lengths are in units of $R$ lattice steps.) Consider an event for the spins of a row in a ball of radius $r\ge2$ whose vacuum probability is at most $e^{-s}$. Then its probability is at most $e^{-cs^{2/9}}$ in every normalized state with energies at most $y$, if $s\ge(C\log r)^9$ and $s\ge s_0(y)$.
-
-\paragraph{Where the old proofs fail.} The proof in \cite{PartTwo} cuts a state into clusters. For this it holds the spins fixed on parts of one or two planes, and it needs that distant regions are then almost independent. Above the critical temperature and at the critical temperature in a field this is true for all values of the fixed spins. Below the critical temperature in a field we do not expect it for all values. In \cite{PartEight} it was proved outside of a set of values that is exponentially rare, \emph{whatever the spins at some distance are}. Without a field this fails as well. If the spins at some distance are minus, then the region inside is in the wrong phase, and everything is atypical there. One could hope that the state itself makes this rare. But how can we control the values of spins in a state of which we know only the energy?
-
-\paragraph{The wrong phase in many places.} A particle may be a droplet of the wrong phase. So a state of energy $y$ may contain the wrong phase at a few places, for all times. But at $\mathsf m$ distant places at once this should cost an energy that grows with $\mathsf m$. We prove a bound of this kind for boxes that are far enough from each other. For this we compare the plus state with an independent copy of itself (Section~\ref{sec:two}). For two equal copies the random current representation gives a formula without signs: for each marked box the first current has to connect the source in it with a source outside of it, and in the sum of the two currents the component of this source must not reach the boundary. By the estimates of Sections~\ref{sec:meet} to~\ref{sec:tilt} this costs a factor $e^{-cl}$ for each box of side $l$, also for many boxes (Section~\ref{sec:several}). By the spectral theorem we get a bound for the operators $e^{-TH}\mathsf Fe^{-TH}$, where $\mathsf F$ measures the wrong phase in $\mathsf m$ boxes in a row and $T$ is of the order $l$. The gain $e^{-cl\mathsf m}$ beats the factor $e^{2yT}$ if $\mathsf m$ is large. Here the dimension is important. The number of our boxes in a cube of radius $\varrho$ grows at most like $\varrho^{3/2}$, and the exponent has to be smaller than the dimension $2$ of a surface. In two dimensions, where a wall is a line, it would have to be smaller than one. This is not possible, and without a field the bound is false there: two walls that enclose all the boxes have a bounded energy.
-
-\paragraph{States and the vacuum.} This is not enough, because the fixed spins may be special in many other ways. The main step is Theorem~\ref{rare:main}. For a function $0\le F\le1$ of the spins of a row in a ball of radius $r\ge2$, and $l\ge C\log r$,
-\[
- \|F^{1/2}e^{-16lH}\|^2\le e^{C\,l^3M^6}\,\langle\Omega,F\,\Omega\rangle+e^{-c\,l\,M}\qquad\text{for all integers }M\ge1 .
-\]
-(Times are rounded up to multiples of the lattice step.) So for a given bound on the energy a state does not see an event that is rare enough in the vacuum. In the massive free field a bound of this kind follows from hypercontractivity. Here one cannot expect hypercontractivity, for the following heuristic reason. A disc of the wrong phase of radius $L$ should have a probability like $e^{-cL^2}$, but once it is there, it should persist for a time $T$ with a probability like $e^{-CLT}$, and for large $L$ this is much larger than any fixed positive power of the first number. The weaker statement above is true. For the proof we fix all spins at the distance $2l$ from the ball, and we expose the spins in the ball tile by tile. How different is their law from the one for plus spins outside? In each step the difference is the conditional mean of a local quantity, given the spins that are exposed already. All of these conditional means belong to one law and to an increasing family of $\sigma$-fields. So the dual form of Doob's inequality bounds their sum. It is large only if the wrong phase, or another atypical configuration, occurs at many distant places, and this is excluded by the first step. At last the law with plus spins outside is compared with the vacuum. There the inequality of Griffiths, Hurst and Sherman \cite{GHS} shows that the density is at most two, for all configurations.
-
-\paragraph{From here to the theorem.} Conditional expectations do not change means in the vacuum. So for all operations with fixed spins it is enough to know that bad configurations are rare in the vacuum, and there each question concerns one configuration of one system. In this way we get the results on clusters again, with errors $\exp(-d^{\,\alpha})$ for a distance $d$ and a small $\alpha>0$ in place of $e^{-cd}$ (Section~\ref{sec:clu0}). The maps that read a function on distant regions as a function on independent copies leave out a rare event now. For the boosts of clusters we need bounds for all vectors $e^{-sH}u$, and Theorem~\ref{rare:main} gives them too (Section~\ref{sec:boosts0}). In Section~\ref{sec:uses0} we go through the last two sections of \cite{PartTwo}, and Section~\ref{sec:end0} lists all places where the model enters. The weaker errors are enough everywhere, with one exception. The localization at a long time $t$ was derived there from errors that are linear in the exponent. Here we use $t$ steps of unit length instead, and the errors of the steps add up and are not multiplied.
-
-\paragraph{Prior work.} For the particles below $2m$ above the critical temperature, and at the critical temperature in a field, see \cite{Goel211}. For work on completeness in quantum mechanics and in quantum field theory see \cite{PartTwo}. Far from the critical point much is known about the lowest excitations in an ordered phase. For the lattice Ising model at very low temperatures, in at least three dimensions, Schor \cite{Schor} proved that the spectrum of the two-point function has a gap above its lowest part. In the $\phi^4$ theory in two dimensions with weak coupling around one of two minima, the pure phases have a mass gap by the expansion of Glimm, Jaffe and Spencer \cite{GJS}. Koch \cite{Koch} and Imbrie \cite{Imbrie} showed that there is an isolated particle, so that scattering states exist, and a bound state of two particles. Apart from exactly solvable models in two dimensions we know of no result on completeness in a phase with broken symmetry without a small parameter.
-
-\paragraph{Notation.} We keep the notation of Section~\ref{sec:inputs9}. The outer boundary $\partial Q_r(x)$ of the cube $Q_r(x)$ is the set of the other sites with a neighbor in $Q_r(x)$. A \emph{row} is the set of all sites with a given time. We cut the space and the rows into cubes and squares of side one, the \emph{tiles}, and for a union $A$ of tiles in a row $A^s$ is the union of the tiles that meet the $s$-neighborhood of $A$. If two such unions $A$ and $B$ have distance $d$, then $A^s$ and $B^s$ have distance at least $d-2s-2$, and our constants leave room for the last term. (In some of the cited papers the sum over the cube in the definition of $A_r$ is divided by $r^3$. This changes constants only.) From Section~\ref{sec:two} on the letter $p$ does not denote $2\Delta$ any more, but the exponent $p_-$ in \eqref{ring3:powers}, as in \cite{PartEight}. The letter $m$ without an argument is an integer (for instance a number of patches or boxes) in Sections~\ref{sec:two} to~\ref{sec:clu0}, and the mass gap of the limit theory in Sections~\ref{sec:parttwo}, \ref{sec:uses0} and~\ref{sec:end0}. The magnetization is always written $m(\beta)$ from here on. The letter $H$ is the energy from now on: on the lattice the generator $H_R$ of the Markov chain of the rows (Corollary~\ref{pure:gap}), in the limit the Hamiltonian. The numbers $H$ of the first part do not occur any more. Only in Section~\ref{sec:several} and in the lemmas on finite graphs in Section~\ref{sec:two} is $H$ a matrix or a graph. Without an argument $N$ is a set of pins or a number, and $M$ is an integer (or a real bound before Theorem~\ref{two:norm}), except for the mass operator in Theorem~\ref{thm:main} and in Sections~\ref{sec:readings0}, \ref{sec:uses0} and~\ref{sec:end0}. A \emph{state} can now also be a vector of bounded energy, as in \cite{PartTwo}, and not only a measure. (In Section~\ref{sec:joining} the word row was also used for the rows of a matrix. This does not occur any more.) The numbers $N(\beta)$, $R(\beta)$ and $S(\beta)$ are those of Sections~\ref{ring3:near} and~\ref{limit3:unit}. The number $N(\beta)$ is comparable with $R(\beta)$, and $S(\beta)$ is of the order $R^3A_R^{1/2}$. In Section~\ref{sec:several} lengths are in lattice steps, and from Section~\ref{sec:two} on in units of $R$ lattice steps. \emph{Pins} are spins that are held fixed. If a set of pins is given, we leave out its sites from all other sets. For infinite sets of pins statements about conditional laws hold for almost all values of the pins. The letters $c,C$ stand for positive constants that may change from line to line and do not depend on $\beta$. The meaning of a constant with a number, such as $C_7$, is fixed where it is introduced, and the same name may be used for another constant in another place.
-
-
-\section{A current with many sources}\label{sec:several}
+\subsection{A current with many sources}\label{sec:several}
 In Section~\ref{sec:capacity} a current had the two sources $0$ and $x$. Now there is one source in each of $n$ distant boxes, and there are finitely many further sources. We need bounds of the form $C^n$, since $n$ will tend to infinity. A sum over the pairings of the sources would give a factor $n!$. So we never sum over pairings: we use that the means of spins in disjoint boxes are bounded by a product, whatever the spins outside are.
 
-\subsection{Setting}\label{several:setting}
+\subsubsection{Setting}\label{several:setting}
 Let $\beta>\beta_c$ be close to $\beta_c$, and let $r\le c_1N(\beta)$, $A_r$ and the cube $\mathbb F$ with a free boundary be as in Section~\ref{sec:capacity}. Let $z_1,\dots,z_{n'}$, $n'\ge n$, be sites of $\mathbb F$ with mutual distances of at least $20r$ and distances of at least $20r$ from the boundary of $\mathbb F$. Let $F$ be a graph that comes from $\mathbb F$ by raising couplings between sites that lie in the same cube $Q_r(z_i)$, $i\le n'$. The new couplings may be infinite, so sites may be joined to one vertex. (Then all statements are limits of those for finite couplings, and the constants do not depend on the couplings.) Outside of the cubes $Q_r(z_i)$ nothing is changed. In each of the first $n$ cubes $Q_r(z_i)$ we take one vertex $b_i$. The other cubes are changed, but contain no source. For $i\le n$ let $\nu_i$ be the mean of $\sigma_{b_i}$ in $F\cap Q_{2r}(z_i)$, if the spins of all sites of this cube with a neighbor outside are $+1$. This is an upper bound for the absolute value of the mean of $\sigma_{b_i}$, for every subgraph of $F$ and all values of the spins outside of $Q_{2r}(z_i)$. Indeed the mean increases with the spins outside, by association. So its absolute value is largest if they are all plus, by the symmetry. Then Griffiths' inequality allows us to add couplings, and to hold the spins next to the boundary at $+1$. For $F=\mathbb F$ we have $\nu_i\le CA_r^{1/2}$ by \cite[Theorem~2.5(i)]{Ordered}.
 
 Let $Y$ be a finite set of sites with distances of at least $20r$ from all $z_i$, and such that $n+|Y|$ is even and positive. Let $X=\{b_1,\dots,b_n\}\cup Y$ and $\sigma_X=\prod_{v\in X}\sigma_v$. For a subgraph $J$ of $F$ let $G_J(a,b)=\langle\sigma_a\sigma_b\rangle_J$, and zero if $a$ or $b$ is missing in $J$. As before $G$ is the pair function of the whole lattice, without changes. Let $D$ be the union of the components of the points of $X$ in a single current on $F$ with the sources $X$, and $\Pr^X$ its law, with the mean $\E^X$. In such unions we remember the single components. When we delete the union, or take its capacity, it is a set of sites. For a subgraph $J$ of $F$ let $W^X_J$ be the law of the union $\mathcal C$ of the components of the points of $X$ in $\mathsf n_1+\mathsf n_2$, where the two independent currents on $J$ have the sources $X$ and $\varnothing$, multiplied by $\langle\sigma_X\rangle_J$. (This is zero if a point of $X$ is missing in $J$.) Put
@@ -1133,7 +1319,7 @@ For every $P\ge1$ there are $c>0$ and $r_0$ with the following property. Let $r_
 \end{proposition}
 The numbers $c$ and $r_0$ do not depend on $n$, $n'$, $F$, $Y$ and $\Lambda_0$. For $n=0$, $Y=\{0,x\}$, $x\ne0$, $F=\mathbb F$ and $\Lambda_0=Q_{|x|+20r}(0)$ this gives Proposition~\ref{cap:main}, up to a small change in the condition on the outer cells. The factor $\nu_*=4$ disappears if $P$ is replaced by $P+\log4$. The factor $\nu_*$ is the point of the statement: $\langle\sigma_X\rangle_F\le\nu_*$, and so the proposition says that the event has a small probability in comparison with this natural upper bound of the total weight.
 
-\subsection{Two bounds with a factor for each source}
+\subsubsection{Two bounds with a factor for each source}
 \begin{lemma}\label{several:visits}
 Let $J$ be a subgraph of $F$ and let $U_j,L_j,B_j$, $j\le k$, be as in Lemma~\ref{meet:several}, where the sets $U_j$ do not meet $Y$ and the cubes $Q_{2r}(z_i)$. Then
 \[
@@ -1168,7 +1354,7 @@ If $f$ depends only on spins outside of the cubes $Q_{2r}(z_i)$, then we may tak
  \prod_{i=1}^n(2\nu_i)\ 2^{|Y|}\ \E[f(S+T)]=\nu_*\,\E[f(S+T)] .
 \end{equation}
 
-\subsection{Proof of Proposition~\ref{several:main}}
+\subsubsection{Proof of Proposition~\ref{several:main}}
 Let $y_j$ be a site of $q_j$, and let the cubes $B(y_j)$, the $K$ bands $E_v(y_j)$ and the numbers $K$, $\kappa_1$ be as in Section~\ref{sec:capacity}. All of these are in $Q_{r/4}(y_j)$. The cube $Q^j=Q_{r}(y_j)$ lies in $\Lambda_0$, so $\mathbb F$ is admissible at all centres that occur in it. It does not meet the cubes $Q_r(z_i)$, so $F$ and $\mathbb F$ agree there. The estimates for connections that we quote are proved for the graph without changes only, and we do not apply them to $F$. Instead we cut out the cubes $Q^j$, and compare the components in $F$ with those in these cubes. For $J\subset F$ let $J^j=J\cap Q^j$, a subgraph of $\mathbb F$.
 \begin{lemma}\label{several:isolate}
 Let $J\subset F$, let $a,b\in Q_{r/2}(y_j)$ be vertices of $J$, and let $\mathcal C$ be the component of $a$ and $b$ under $W^{ab}_J$. The case $a=b$ is allowed: then both currents have no sources, $\mathcal C$ is the component of $a$, and the total mass is one. (If $a$ or $b$ is missing in $J$, then $W_J^{ab}$, $G_J(a,b)$ and $G_{J^j}(a,b)$ are zero, and (i) and (ii) are trivial.)
@@ -1217,7 +1403,7 @@ There all weights are compared with $1$. Here they are compared with $\nu_*$. Th
 
 So we get, for given $y_1,\dots,y_k$ and with the constants of Lemma~\ref{cap:single}, that the event that $D$ meets all $B(y_j)$ and all $q_j$ are deficient has a weight of at most $\frac43\nu_*e^{-BkK}$. The choice of the $y_j$ and of $B$, $\kappa_1$, $K$ is the one in the proof of Proposition~\ref{cap:main}.\qed
 
-\subsection{One source in each of many boxes}
+\subsubsection{One source in each of many boxes}
 Let $p_+$ and $p_-$ be the laws of the spins on $D$ in the model on $F$, if the spins outside of $\mathbb F$ are all plus or all minus, and
 \[
  \operatorname{Aff}(D)=\sum_s\big(p_+(s)\,p_-(s)\big)^{1/2}.
@@ -1237,7 +1423,7 @@ Let the points of $Y$ and the sites $z_i$, $n<i\le n'$, have distance at least $
  \langle\sigma_X\rangle_F\ \E^X\big[\operatorname{Aff}(D)\big]\le2^{|Y|}\,C^{n'}\prod_{i=1}^n\big(\nu_i\,e^{-cL}\big).
 \]
 \end{proposition}
-Here $t=\beta-\beta_c$, and $m(\beta)$ is the mean of a spin in the plus state with the coupling $\beta$. (In the other sections of this part $m$ is the mass gap or a number, for instance of boxes.) In the application $Y$ is any part of a fixed finite set for which $n+|Y|$ is even.
+Here $t=\beta-\beta_c$, and $m(\beta)$ is the mean of a spin in the plus state with the coupling $\beta$. (In Section~\ref{sec:rare}, Section~\ref{sec:discussion}, Appendix~\ref{sec:two}, and Appendices~\ref{app:clusters}--\ref{app:boosts}, bare $m$ denotes either the mass gap or an integer count, such as a number of boxes.) In the application $Y$ is any part of a fixed finite set for which $n+|Y|$ is even.
 \begin{proof}
 Lengths of paths and contents are counted in cells, as in the proof of Lemma~\ref{cap:many}.
 
@@ -1273,10 +1459,11 @@ Suppose that the only change in $Q_r(z_i)$ is that sites in a cube $Q_s(z)\subse
 \end{remark}
 
 
-\section{Two copies of the plus state, and the wrong phase in many boxes}\label{sec:two}
+
+\subsection{Two copies of the plus state and the wrong phase}\label{sec:two}
 Without a field a boundary of minus spins favors the wrong phase inside of a box. This is rare in the plus state, but it is not rare \emph{given} the spins outside. So the bound in \cite[Proposition~VIII.3.1(iii)]{PartEight}, which holds for all values of the distant spins, is false here, and with it the argument in \cite[Section~VIII.3]{PartEight} fails. (Parts (i) and (ii) of that proposition remain true, and we use them.) We show in this section that a state of bounded energy does not see the wrong phase in many boxes at once. The idea is to compare the plus state with an independent copy of itself. For two equal copies the random currents give a bound by Theorem~\ref{tilt:many}, and the spectral theorem brings us back to one copy.
 
-\subsection{Setting}\label{two:setting}
+\subsubsection{Setting}\label{two:setting}
 Lengths are in units of $R=R(\beta)$ lattice steps, $\beta>\beta_c$ is close to $\beta_c$, and $\Pp$, $\E$ belong to the plus state without a field. Constants do not depend on $\beta$. Let $\pi$ be the law of the infinite row at time $0$. By Corollary~\ref{pure:gap}, and by the symmetry of the plus state under the rotations of the lattice, in each of the three directions of the lattice, for functions $F$ and $G$ of the spins on the two sides of a slab of width $w$
 \begin{equation}\label{two:slab}
  |\E[FG]-\E[F]\,\E[G]|\le e^{-\nu_0w}\|F\|_2\|G\|_2 .
@@ -1295,7 +1482,7 @@ with $1<p<\frac32$ as in \cite[Proposition~VIII.3.1]{PartEight}. Indeed, by \cit
  C^{-|\mathsf K|}\,\E[F]\le\E^{\mathsf K}[F]\le C^{|\mathsf K|}\,\E[F] .
 \end{equation}
 
-\subsection{Two equal copies}
+\subsubsection{Two equal copies}
 \begin{lemma}\label{two:identity}
 Let $H$ be a finite graph with couplings $\ge0$ and with a ghost $g$, and let $\sigma,\tau$ be two independent samples of the spins with $\sigma_g=\tau_g=1$. Let $V$ and $Y$ be disjoint finite sets of vertices other than $g$. Then
 \[
@@ -1350,7 +1537,7 @@ where $\E_F^{V\cup Y'}$ is the law of a single current on $F$ with these sources
 Now we use Proposition~\ref{several:boxes} for the graph $F$, the sources $V\cup Y'$ and the cubes $Q_{l/3}(x_i)$, $i\in V$. These cubes are disjoint, they contain no point of $Y'$, and by \eqref{two:count} they satisfy \eqref{several:count}. The unit of length there is $r=\lfloor c_1N(\beta)\rfloor$ lattice steps, which is comparable with $R$. So $L=lR/(3r)$ is large if $l$ is large, and by the choice of $\rho_0$ all patches lie in the cubes $Q_r(x_i)$, in which the graph may be changed. The patches in $\mathsf K\setminus V$ are changes of the graph in cubes without a source. All $\beta$ close to $\beta_c$ are allowed by Corollary~\ref{pure:good-all}. The numbers $\nu_i$ there are means of the spin of $b_i$ with plus spins at distance $2r$, and $\nu_i\le C\rho_i^{p/2}$ by \eqref{two:patch}. So each term of the sum in \eqref{two:reduced} is at most $2^{|Y|}C^{|\mathsf K|}\prod_{i\in V}(C\rho_i^{p/2}e^{-cl})$. There are at most $2^{|Y|}$ terms.
 \end{proof}
 
-\subsection{The norm bound}
+\subsubsection{The norm bound}
 Let $T>0$ be a multiple of $\frac1R$, and let $\mathsf F$ be a bounded function of the spins at times strictly between $-T$ and $T$. We define an operator $[\mathsf F]_T$ on $L^2(\pi)$ by
 \[
  \langle\varphi,[\mathsf F]_T\,\varphi'\rangle=\E\big[\overline{\varphi(\sigma_{(-T)})}\ \mathsf F\ \varphi'(\sigma_{(T)})\big],
@@ -1410,7 +1597,7 @@ By \eqref{two:mean}, \eqref{two:trivial} and \eqref{two:factor}
 Since $e^{-clm}\le\prod_{s\in A}e^{-cl}$, this is the claim, with other constants.
 \end{proof}
 
-\subsection{Boundary values in many boxes}
+\subsubsection{Boundary values in many boxes}
 Let $l\ge l_1$. We consider boxes $Q_{l/2}(x_s)$, $s=1,\dots,m$, for which the projections of the $x_s$ to the plane of the space coordinates have mutual distances of at least $2lm^2$. Let $\zeta_s$ be the spins on $\partial Q_{l/2}(x_s)$. For a patch $b$ in a cube $Q_\rho(x)$ with $|x-x_s|\le\frac l8$ let
 \[
  \bar m_b(\zeta_s)=\E[\kappa_b\sigma_b\mid\zeta_s]\big/\E[\kappa_b\mid\zeta_s]
@@ -1465,41 +1652,11 @@ In the first mean the boxes lie in the slabs between the times $(2j\pm1)T$, and 
 \end{proof}
 
 
-\section{States do not see rare events}\label{sec:rare}
-In the pure phase the spins of a region may lie in the wrong phase, and the spins that we hold fixed in a row may be special in many ways. In \cite[Section~VIII.3.5]{PartEight} we could bound the effect of special spins whatever the spins at some distance are. This is false here. We show instead that a state of bounded energy cannot distinguish the special configurations: if an event in a bounded region of the row has a very small probability in the vacuum, then it has a small probability in the state. So it is enough to estimate probabilities in the vacuum. The proof compares the law of the spins in the region, given what the state knows about them, with their law in the vacuum.
 
-\subsection{The theorem}
-We use the setting of Section~\ref{two:setting}. Let $H=H_R$ be the generator of the Markov chain of the rows on $L^2(\pi)$. (If the transfer operator has a kernel, we put $H=\infty$ there. Then $e^{-tH}$ for $t>0$ and all cutoffs in the energy are zero on it.) Times are multiples of $\frac1R$, and $\sigma_{(t)}$ is the row at time $t$. For a set $X$ of sites in the row at time $0$ let $E_X=\E[\,\cdot\mid\sigma_X]$, the projection onto the functions of the spins \emph{on} $X$. A \emph{slab} of radius $r$ and height $h$ is the set of all sites with times in $[0,h]$ whose two space coordinates are at most $r$ in absolute value.
-\begin{theorem}\label{rare:main}
-There are $C,c>0$ with the following property. Let $r\ge2$, $l\ge C\log r$, $T\ge8l$, and let $M\ge1$ be an integer. Let $0\le F\le1$ be a function of the spins in a slab of radius $r$ and height at most $l$, or of the spins in two rows with times $\ge0$, at sites whose space coordinates are at most $r$ in absolute value. Then for all $v\in L^2(\pi)$
-\begin{equation}\label{rare:bound}
- \E\big[F\,|(e^{-TH}v)(\sigma_{(-T)})|^2\big]\le\big(e^{Cl^3M^6}\,\E[F]+e^{-clM}\big)\|v\|^2 .
-\end{equation}
-\end{theorem}
-Here $\E[F]$ is the mean in the vacuum, that is, in the plus state. The number $M$ is free. If $\E[F]$ is tiny, we take $l$ and $M$ as powers of $\log\frac1{\E[F]}$.
+\subsection{Proof of Theorem~\ref{rare:main} and several copies}\label{app:rare-proof}
+We work in the setting of Appendix~\ref{two:setting}, with lengths in units of $R=R(\beta)$ lattice steps.
 
-\emph{The gap is needed.} For the massless free field $\varphi$ in two space dimensions the statement is false. Let $h$ be the uniform probability on a disc of radius $r$ in the row, $x=\varphi(h)/\Var(\varphi(h))^{1/2}$, $F=\one\{x\ge\lambda\}$ and $v=e^{ax-a^2/2}$, so $\|v\|^2=e^{a^2}$. Let $\rho$ be the correlation of $x$ and the same variable at the time distance $2T$. The function $e^{-TH}v$ is $e^{a\hat x-a^2\rho/2}$, where $\hat x$ is Gaussian with the variance $\rho$, and in \eqref{rare:bound} its covariance with $x$ is $\rho$. So the left side of \eqref{rare:bound} is $e^{a^2\rho}\,\Pp(x\ge\lambda-2a\rho)$. For $a=\lambda/(2\rho)$ this is $\frac12\exp\big(-\lambda^2(1-\rho)/(4\rho^2)\big)\|v\|^2$, and $1-\rho\le C'T/r$ without a mass. Take $M=1$, $l=C\log r$, $T=8l$ and $\lambda^2=4Cl^3$ with the constant $C$ in \eqref{rare:bound}. For $r\to\infty$ the left side is about $\frac12\|v\|^2$. The right side is at most $(e^{-\lambda^2/4}+e^{-cl})\|v\|^2$, and this is much smaller.
-
-\begin{corollary}\label{rare:states}
-There are $C,c>0$ with the following property. Let $r\ge2$, $h\ge0$, $s\ge C(h+\log r)^9$, and let $0\le F\le1$ be a function of the spins in a slab of radius $r$ and height $h$ with $\E[F]\le e^{-s}$. We write $\|F\|_{[t]}$ for the smallest number with $\E[F\,|(e^{-tH}v)(\sigma_{(0)})|^2]^{1/2}\le\|F\|_{[t]}\|v\|$ for all $v\in L^2(\pi)$. If $F$ is a function of the row at time $0$, this is the norm $\|F^{1/2}e^{-tH}\|$. Then
-\begin{enumerate}
-\item $\|F\|_{[t]}\le e^{-cs^{2/9}}$ for $t\ge s^{1/9}$, and $\|F\|_{[t]}\le e^{-c\,t\,s^{1/9}}$ for $0\le t\le s^{1/9}$.
-\item Let $y>0$. If $s\ge s_0(y)$, then $\E[F\,|f(\sigma_{(0)})|^2]\le e^{-2cs^{2/9}}\|f\|^2$ for all $f\in L^2(\pi)$ with energies at most $y$.
-\item Let $f$ and $s\ge s_0(y)$ be as in (ii), let $N\subset Q_r(0)$ be a set in the row at time $0$, and let $w$ arise from $f$ by finitely many steps of two kinds: a conditional expectation $E_X$ with $X\subset N$, and a multiplication with a function of the spins on $N$ of absolute value at most one. The number of the steps does not matter. Let $\mathcal B$ be an event for the spins on $N$ with $\Pp(\mathcal B)\le e^{-s}$. Then $\|\one_{\mathcal B}w\|\le e^{-cs^{2/9}}\|f\|$.
-\item Let $k\ge1$. Statements (i) to (iii) hold for $k$ independent copies of the system too, that is, on $L^2(\pi)^{\otimes k}$ with $H_1+\dots+H_k$ in place of $H$ and with the product of the vacuum laws, for functions $F$ of the spins in $k$ slabs of radius $r$ and height $h$, one in each copy, if $s\ge C(h+\log(kr))^9$. The constants do \emph{not} depend on $k$. In (ii) $y$ is a bound for the sum of the energies.
-\end{enumerate}
-\end{corollary}
-\begin{proof}
-(i) By the Markov property and Jensen's inequality $|(e^{-TH}w)(\sigma_{(0)})|^2\le\E[|w(\sigma_{(-T)})|^2\mid\sigma_{(0)}]$. Given the row at time $0$, the row at time $-T$ and the spins in the slab are independent. So $\E[F\,|(e^{-TH}w)(\sigma_{(0)})|^2]\le\E[F\,|w(\sigma_{(-T)})|^2]$. With $w=e^{-TH}v$ the theorem bounds $\|F\|_{[2T]}^2$. Take $l=M$ equal to the integer part of $c_1s^{1/9}$ with a small $c_1$, and $T$ the smallest time $\ge8l$. If $C$ in the condition on $s$ is large, then $l\ge C\log r$ and $h\le l$. The exponent $Cl^3M^6$ is at most $\frac s2$, and $2T\le s^{1/9}$. This gives the first claim. The second one is trivial for $t=0$. For $t>0$ we may assume that $v$ is orthogonal to the kernel of the transfer operator. Let $t_1$ be the smallest time $\ge s^{1/9}$. From this subspace to $L^2(\Pp)$ the operators $v\mapsto F^{1/2}\cdot(e^{-zH}v)(\sigma_{(0)})$ are bounded by one, analytic for $0<\operatorname{Re}z<t_1$ and strongly continuous on the closed strip. For $\operatorname{Re}z=t_1$ the norm is at most $e^{-cs^{2/9}}$. The three lines theorem gives the claim. (It holds for all real $t$ in the strip.)
-
-(ii) Write $f=e^{-tH}e^{tH}f$ with $t$ the smallest time $\ge s^{1/9}$. Then $\|e^{tH}f\|\le e^{yt}\|f\|$, and $yt$ is small compared with $s^{2/9}$, if $s\ge s_0(y)$.
-
-(iii) Let $g\ge0$ be a function on $N$. If $w=\phi w'$ with $|\phi|\le1$, then $\E[g|w|^2]\le\E[g|w'|^2]$. If $w=E_Xw'$, then $\E[g|w|^2]\le\E[g\,E_X|w'|^2]=\E[(E_Xg)|w'|^2]$, and $E_Xg$ is a function of the spins on $X\subset N$. So $\|\one_{\mathcal B}w\|^2\le\E[F|f|^2]$, where $F$ arises from $\one_{\mathcal B}$ by some of the conditional expectations $E_X$. This is a function on $N$ with $0\le F\le1$ and $\E[F]=\Pp(\mathcal B)$. Now use (ii). (iv) See the end of this section.
-\end{proof}
-
-So conditional expectations do not matter at all: they do not change the mean in the vacuum.
-
-\subsection{The influence of the outside on one tile}
+\subsubsection{The influence of the outside on one tile}
 We cut the space into cubes of side one, the \emph{tiles}. A tile lies in a cube $Q_1(x)$, where $x$ is its centre. Let $x$ be the centre of a tile, $l\ge20$, $Q=Q_l(x)$, and let $N'$ be a set of pinned sites in the interior of $Q$ that lies in at most six planes, each of them orthogonal to one of the coordinate axes, and at most two for each axis. We choose the first one of the numbers $\varrho=2,\frac52,\dots,5$ for which these planes have distance at least $\frac15$ from the faces of the cube $Q_\varrho(x)$ that are parallel to them. There is one, since each plane excludes at most one of the seven numbers. Let $\mathsf T=\partial Q_\varrho(x)$. So the planes meet this surface only in faces that are orthogonal to them. As in step~1 of the proof of \cite[Lemma~VIII.3.4]{PartEight} the sites in $\mathsf T\setminus N'$ are covered by sets $b_1,b_2,\dots$ in cubes of radii $\rho_j\le\rho_0$, such that $b_j$ has distance at least $\frac{\rho_j}2$ from $N'$ and from $\partial Q$, and for each $i$ there are at most $C2^i$ sets with $2^{-i-1}<\rho_j\le2^{-i}$. Indeed the sites of $\mathsf T$ at a distance between $\rho$ and $2\rho$ from the planes lie in a bounded number of strips of width $\rho$, and the sites in the planes and next to them, at most $CR$ in number, are taken one by one. (Larger sets are divided into a bounded number of smaller ones.) With the notation of Section~\ref{two:setting} let
 \[
  \bar m_j(n,\zeta)=\frac{\E[\kappa_{b_j}\sigma_{b_j}\mid n,\zeta]}{\E[\kappa_{b_j}\mid n,\zeta]}
@@ -1536,7 +1693,7 @@ Let $x_1,\dots,x_m$ be centres of tiles for which the boxes $Q_{l+1}(x_i)$ are d
 No site of one box $Q_l(x_i)$ has a neighbor in another one. So, given the spins outside, the spins in different boxes are independent, and we may assume $m=1$. Consider one term of $\phi_x$. By \eqref{rare:const} the law of $\sigma_{N'}$ given $\zeta$ has a density of at most $e^{2C_0}$ with respect to the law with the weight $\kappa_{b_j}$ given $\zeta$. The function $\bar m_j(n,+)-\bar m_j(n,\zeta)$ is $\ge0$. So we may take its mean for the law with this weight, in which $b_j$ is one vertex. There the mean of $\bar m_j(\sigma_{N'},\zeta)$ is $\bar m_j(\zeta)$. The function $\bar m_j(\,\cdot\,,+)$ is increasing, so its mean given $\zeta$ is at most the one given $+$ on $\partial Q$, and this is $\bar m_j(+)$.
 \end{proof}
 
-\subsection{The wrong phase in several boxes}
+\subsubsection{The wrong phase in several boxes}
 \begin{lemma}\label{rare:wrong}
 There are $C,c>0$ and $l_2$ such that the following holds for $l\ge l_2$, $m\ge1$ and $T\ge8l$. Let $x_1,\dots,x_m$ be centres of tiles with times $\ge0$, such that their projections to the plane of the space coordinates have mutual distances of at least $4lm^2$. Then for all $v\in L^2(\pi)$
 \[
@@ -1555,7 +1712,7 @@ Here $\mathsf p(\sigma_{(2jT)})=\E[g_j\mid\sigma_{(2jT)}]$, where $g_j$ is the t
 Conditional means of decreasing functions are decreasing again. So we may use this for one row after the other, and the mean above is at most $\E\prod_jg_j$. By Corollary~\ref{two:heights}, with $2l$ in place of $l$, the upper limit of the $k$th root of $\E\prod_{j\le k}g_j$ is at most $(Ce^{-cl})^m$, since $\sum_j\rho_j^{p}\le C\sum_i2^i2^{-ip}\le C$. So the spectral measure of $\mathsf O$ in the vector $\psi$ has its support in $[0,(Ce^{-cl})^m]$. The bounded functions are dense.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{rare:main}}
+\subsubsection{Proof of Theorem~\ref{rare:main}}
 Let $\mathsf w=e^{-TH}v$. If $F$ is a function of the spins in a slab, let $N$ be the set of the sites of the slab that have a neighbor outside of it. Given $\sigma_N$, the other spins in the slab and the spins outside of it are independent. So we may replace $F$ by $\E[F\mid\sigma_N]$. This changes neither $\E[F]$ nor the left side of \eqref{rare:bound}. The set $N$ lies in six planes, and in the other case of the theorem let $N$ be the set of the given sites in the two rows. Let $x_1,\dots,x_K$ be the centres of the tiles that meet $N$, in any order. There are $K\le Cr^2l$ of them, since the height is at most $l$. (The factor $l$ is harmless, because $l\ge C\log r$ with a large $C$, and $r\ge2$.) Let $n_k$ be the spins on the part of $N$ in the $k$th tile, and $\mathcal F_k$ the $\sigma$-field of $n_1,\dots,n_{k-1}$. Let
 \[
  V=\bigcup_kQ_{2l}(x_k).
@@ -1624,7 +1781,7 @@ and this is at most $e^{-c_3lM}\|v\|^2$ for $l\ge C\log r$.
 \]
 The row at time $-T$ is a function of $\zeta$. So we may multiply by $|\mathsf w(\sigma_{(-T)})|^2$ and take the mean. By \eqref{rare:density}, step~4 and $\|\mathsf w\|\le\|v\|$ this gives \eqref{rare:bound}, since $K\le Cr^2l\le e^{c_3l/2}$.\qed
 
-\subsection{Several copies}
+\subsubsection{Several copies}
 For $k$ independent copies let $F$ be a function of the spins in $k$ slabs, one in each copy, and $v\in L^2(\pi)^{\otimes k}$. We show \eqref{rare:bound} with $H_1+\dots+H_k$ in place of $H$ for $l\ge C\log(kr)$, with constants that do not depend on $k$. Then (iv) follows in the same way as (i) to (iii). Let $N=N_1\cup\dots\cup N_k$, with one set in each copy. The tiles of all copies are put into one order, so $K\le Ckr^2l$, and $\Pp_\zeta$ and $\Pp_+$ are product laws. All bounds that concern one tile, in particular \eqref{rare:const} and \eqref{rare:tile}, do not change, and neither does step~2. There are three changes.
 
 In step~1 the quotient of the two laws is again largest for $n=+$, and there it is the product of the $K$ numbers $\mathsf q_k\le1+Ce^{-cl/2}$ of all copies together. So it is at most $2$ and not only at most $2^k$.
@@ -1638,16 +1795,20 @@ In step~4 there are now, for $\mathsf Z\ge M$, sets $\mathsf S_i$ of $m_i$ weak 
 Here we used that the norm of a tensor product is the product of the norms, and the bound of $\|\mathsf O\|$ in the proof of Lemma~\ref{rare:wrong} for the copies with $m_i\ge1$. For $m_i=0$ the factor has norm one. The rest of the proof does not change.
 
 
-\section{Clusters on the lattice row, without a field}\label{sec:clu0}
+
+\section{Cluster locality, few balls, and finite readings}\label{app:clusters}
+\noindent\emph{Conventions:} Lengths are in units of $R=R(\beta)$ lattice steps, times are multiples of $1/R$, $H=H_R$ is the row generator, and $p=p_-$ (see Table~\ref{tab:notation}).
+
+\subsection{Clusters on the lattice row, without a field}\label{sec:clu0}
 In this section we derive for the pure phase what \cite[Section~VIII.6]{PartEight} contains for the theories with a field. Two regions of the row at a large distance are almost independent, also if other spins are held fixed. The exceptions are rare in the vacuum, and by Section~\ref{sec:rare} a state of bounded energy does not see them. We never have to say which spins are typical.
 
-We use the notation of Sections~\ref{sec:two} and~\ref{sec:rare}. In particular times are multiples of $\frac1R$. Tiles, the sets $A^s$ and the operators $E_X$ are those of \cite[Section~VIII.6]{PartEight}. The sets $A^s$ consist of whole tiles. So the distances of such sets are only correct up to an additive constant. All distances are large, and we absorb this in the constants without further notice. In this section \emph{pins} are the spins on a set $X$ of sites. As in \cite[Section~VIII.3]{PartEight} we take pinned sites away from the sets whose spins are observed. If infinitely many spins are fixed, statements about conditional laws hold almost surely. It is enough to prove such statements for finite sets of pins, with constants that do not depend on their number. Indeed, let $K_1\subset K_2\subset\dots$ be cubes that exhaust the lattice, and let $F$ be a bounded function of the spins. By the martingale convergence theorem $\E[F\mid\sigma_{X\cap K_k}]$ converges to $\E[F\mid\sigma_X]$, almost surely and in the mean. We assume that for each box $Q$ that is used the part $X\cap Q$ lies in at most two rows. There is no condition on the other sites, and the set $X$ may be infinite. For a site $x$ let $Q=Q_l(x)$, and let $\phi_x$ and $\delta_x$ be the functions of Section~\ref{sec:rare} for the pins in the interior of $Q$. We put
+We use the notation of Section~\ref{sec:rare} and Appendices~\ref{sec:two} and~\ref{app:rare-proof}. In particular times are multiples of $\frac1R$. Tiles, the sets $A^s$ and the operators $E_X$ are those of \cite[Section~VIII.6]{PartEight}. The sets $A^s$ consist of whole tiles. So the distances of such sets are only correct up to an additive constant. All distances are large, and we absorb this in the constants without further notice. In this section \emph{pins} are the spins on a set $X$ of sites. As in \cite[Section~VIII.3]{PartEight} we take pinned sites away from the sets whose spins are observed. If infinitely many spins are fixed, statements about conditional laws hold almost surely. It is enough to prove such statements for finite sets of pins, with constants that do not depend on their number. Indeed, let $K_1\subset K_2\subset\dots$ be cubes that exhaust the lattice, and let $F$ be a bounded function of the spins. By the martingale convergence theorem $\E[F\mid\sigma_{X\cap K_k}]$ converges to $\E[F\mid\sigma_X]$, almost surely and in the mean. We assume that for each box $Q$ that is used the part $X\cap Q$ lies in at most two rows. There is no condition on the other sites, and the set $X$ may be infinite. For a site $x$ let $Q=Q_l(x)$, and let $\phi_x$ and $\delta_x$ be the functions of Appendix~\ref{app:rare-proof} for the pins in the interior of $Q$. We put
 \[
  \bar\phi_x(\sigma_X)=\E\big[\phi_x\mid\sigma_X\big]=C_6\sum_j\rho_j^{p/2}\Big(\bar m_j(n,+)-\E\big[\bar m_j(n,\zeta)\mid\sigma_X\big]\Big),\qquad n=\sigma_{X\cap Q}.
 \]
 So $\bar\phi_x$ measures how much the pins outside of $Q$ can be felt at $x$, compared with plus spins on $\partial Q$. It is a complicated function of all pins. We only need its mean values.
 
-\subsection{Pins are averaged away}
+\subsubsection{Pins are averaged away}
 \begin{lemma}\label{clu0:sm}
 For each $n\ge1$ there is a constant $C_n$ with the following property. Let $x_1,\dots,x_n$ be sites for which the boxes $Q_{l+1}(x_i)$ are disjoint. Let $X_1\supset X_2\supset\dots\supset X_n$ be sets of pins, let $\mathcal X\subset X_n$ be a set of sites outside of all the boxes $Q_l(x_i)$, and let $h\ge0$ be a bounded decreasing function of the spins outside of the interiors of these boxes. Then
 \[
@@ -1676,7 +1837,7 @@ In the last step we used that plus spins on the boundary of the box raise the la
 Now begin with $X_1$. By (a) for $k=1$ and by (b), used for the finitely many pins of $X_1\setminus X_2$ in the boxes one after the other, and for the other ones together, the first factor and $h$ may be replaced by $Cq_1(X_2)$. All other factors are functions of $\sigma_{X_2}$. Before we use (b) for $\E^{(k)}$, we also pass to $\E^{(k)}$ in the mean given $\sigma_{\mathcal X}$, which costs a factor $C$. Then use (a) for $k=2$ and $X=X_2$, go down to $X_3$, and so on, at the end from $X_n$ to $\mathcal X$. We arrive at $Cq_n(\mathcal X)$. There are no pins in the boxes any more, so $\bar m_i(+)-s_i$ may be replaced by $\bar m_i(+)-\bar m_i(\zeta_i)$, and we go back from $\E^{(n)}$ to $\E$.
 \end{proof}
 
-\subsection{Mixing in total variation}\label{clu0:mixsec}
+\subsubsection{Mixing in total variation}\label{clu0:mixsec}
 Let $U$ be a set of sites that is covered by $\mathsf p$ cubes $Q_1(u_1),\dots,Q_1(u_{\mathsf p})$, each of which meets $U$. We keep this cover in all definitions that follow. Let $l\ge l_3$ and $m\ge1$ be integers, $d\ge C_7lm^4$, with constants $l_3$, $C_8$ and $C_7\ge4C_8$ that are chosen in the proof. For $1\le i\le m^2$ let $S_i$ be the outer boundary of $\bigcup_jQ_{\varrho_i}(u_j)$ with $\varrho_i=\frac d4+C_8ilm^2\le\frac d2$, and let $Z_i\subset S_i$ be a set of at most $C\mathsf pd^2$ sites, such that the cubes $Q_1(z)$, $z\in Z_i$, cover $S_i$. Let $X$ be a set of pins and $N$ a part of $X$ that contains all pins at distance at most $d$ from $\{u_1,\dots,u_{\mathsf p}\}$. Let
 \[
  \mathcal B(X)=\big\{\sigma_X:\text{ for every }i\le m^2\text{ there is }z\in Z_i\text{ with }\bar\phi_z(\sigma_X)>e^{-c_3l}\big\} .
@@ -1717,7 +1878,7 @@ Let $\lambda$ be the law of $\zeta=\sigma_{\partial Q_l(z)}$ given $\sigma_X$, a
 So its mean is at most $Ce^{-c\epsilon2^\nu d}\rho_j^{(1-\epsilon)p/2}$, if $l$ is large. The sum of $\rho_j^{p/2+(1-\epsilon)p/2}$ over the patches converges, since $p>1$ and there are at most $C2^i$ patches with $2^{-i-1}<\rho_j\le2^{-i}$. This proves the claim. So $\bar\phi_z(\sigma_X)-\lim_\nu\Lambda_{\nu,z}$ is nonnegative and has the mean zero, and $\bar\phi_z(\sigma_X)=\Lambda_{1,z}+\sum_{\nu\ge1}(\Lambda_{\nu+1,z}-\Lambda_{\nu,z})$ almost surely. Let $\mathcal B_0$ be defined like $\mathcal B(X)$ with $\Lambda_{1,z}>\frac12e^{-c_3l}$ in place of the condition there. The proof of Proposition~\ref{clu0:mix}(ii) also works with the threshold $\frac12e^{-c_3l}$, and $\Lambda_{1,z}\le\bar\phi_z(\sigma_X)$. So the same bound holds for $\mathcal B_0$. Let $\mathcal B_\nu$, $\nu\ge1$, be the event that $\Lambda_{\nu+1,z}-\Lambda_{\nu,z}>2^{-\nu-1}e^{-c_3l}$ for some $z$, and use Markov's inequality.
 \end{proof}
 
-\subsection{States, and smoothed vectors}
+\subsubsection{States, and smoothed vectors}
 We fix $l=m$ and $d=\lceil C_7l^5\rceil$. So $\Pp(\mathcal B(X))\le e^{-cd^{2/5}}$, and outside of the exceptional events the distance in Proposition~\ref{clu0:mix}(i) is at most $e^{-cd^{1/5}}$. Let
 \[
  \alpha=\tfrac2{45}.
@@ -1758,7 +1919,7 @@ We shall compare means of unbounded functions. For two laws $\mu,\mu'$ and a fun
 \end{equation}
 by the Cauchy--Schwarz inequality for the measure $|\mu-\mu'|$. Here $\|\mu-\mu'\|$ is the distance in total variation.
 
-\subsection{Locality}
+\subsubsection{Locality}
 \begin{proposition}\label{clu0:local}
 There are $c>0$ and $d_0(y)$ such that the following holds for $d\ge d_0(y)$ and $\log r\le c\,d^\alpha$. Let $f$ be a state, and let $A$ be a union of tiles in a ball of radius $r\ge2$.
 \begin{enumerate}
@@ -1804,7 +1965,7 @@ Let $A$ be a union of tiles in a ball of radius $r\ge2$, $d\ge C$ and $\log r\le
 For $t\ge1$ the vector $e^{-tH}g$ is $e^{-H}u$ with $\|u\|\le\|g\|$, and the proof of Proposition~\ref{clu0:smooth} applies with the bound for the time one. The second claim follows from the first one as in the proof of Proposition~\ref{clu0:local}(iii). The functions $e^{-i\tau E}F(E)$ are in a class $\mathcal G_{Ca}[a_1,a_2]$.
 \end{proof}
 
-\subsection{Products and independent dynamics}\label{clu0:prod}
+\subsubsection{Products and independent dynamics}\label{clu0:prod}
 Let $A_1,\dots,A_n$ be unions of tiles in a ball of radius $r\ge2$ with mutual distances of at least $D$, and $A=\bigcup A_i$. Let $\mathsf P_A$ be the law of $\sigma_A$ in the vacuum, $\mathsf Q_A$ the product of the laws of the $\sigma_{A_i}$, and $\rho_A=d\mathsf P_A/d\mathsf Q_A$. With a field $\rho_A$ is close to one everywhere. Here this is false: a part of the wrong phase may cover $A_1$ and $A_2$. We put
 \[
  \mathcal G_A=\big\{|\rho_A-1|\le e^{-c_4D}\big\},\qquad\mathcal J_Ax=\one_{\mathcal G_A}x,\qquad\iota_Ag=\one_{\mathcal G_A}g .
@@ -1875,7 +2036,8 @@ All results of this section hold for $k$ independent copies of the system in pla
 \end{remark}
 
 
-\section{Few balls, and an empty collar}\label{sec:balls0}
+
+\subsection{Few balls, and an empty collar}\label{sec:balls0}
 Every excitation costs energy. So a state with energies at most $y$ should be a sum of functions that depend on the spins in a bounded number of small regions only. We prove this in Theorem~\ref{balls:main}, and deduce from it that among many thin sets in the plane one does not matter: the state is a sum of functions each of which does not depend on the spins in one of these sets (Corollary~\ref{balls:collars}). With a field we proved only this consequence, in \cite[Proposition~VIII.6.5]{PartEight}, by a computation with the joint law of two rows. It used that typical pins are good. Here we expand the state itself in the pins, one tile after the other, and use Lemma~\ref{clu0:sm} for the terms with many distant tiles.
 
 Let $y>0$ be fixed, and let $f$ be a state, that is, a vector with energies at most $y$. For disjoint finite sets $Z,I$ of tiles in the row let
@@ -1884,7 +2046,7 @@ Let $y>0$ be fixed, and let $f$ be a state, that is, a vector with energies at m
 \end{equation}
 This is a function of the spins on $Z\cup I$ with $\|D_I^Z\|\le2^{|I|}\|f\|$. It measures how the tiles in $I$ act \emph{together} on the conditional mean of $f$, if the spins on $Z$ are given.
 
-\subsection{Distant tiles do not act together}
+\subsubsection{Distant tiles do not act together}
 \begin{proposition}\label{balls:mixed}
 There is $c_5>0$, which does not depend on $y$, and for each $n\ge1$ there is $T_0(n,y)$ with the following property. Let $T\ge T_0(n,y)$, $d_1=\lceil T^{23}\rceil$ and $\log r\le T$. Let $I=\{i_1,\dots,i_n\}$ be a set of tiles in a ball of radius $r$ in the row with mutual distances of at least $d_1$, and let $Z$ be any set of other tiles in this ball. Then
 \[
@@ -1947,7 +2109,7 @@ where $g_i$ and $Y_i$ arise from $g$ and $Z\cup I$ by a translation in time. All
 \emph{4. End.} There are at most $(Cd_1^2)^n$ choices of the $k_j$, and $d_1$ is a power of $T$. So for large $T$ the main term is at most $e^{-2c_5nT}e^{5yT}\|f\|$ with $c_5=\frac c{80}$, say, and the errors of step 1 are smaller.
 \end{proof}
 
-\subsection{The expansion}
+\subsubsection{The expansion}
 \begin{theorem}[Few balls]\label{balls:main}
 Let $y>0$ and $N_1\ge1$. There are an integer $n$ and $c,T_0>0$ with the following property. Let $T\ge T_0$, let $B$ be a union of tiles in a ball of radius $r\ge2$ in the row, which may be empty, $\log r\le cT$, and let $f$ be a state. Then
 \[
@@ -1975,7 +2137,7 @@ where the sum is over all $i_{j+1}<i_j$ for which the longer sequence is admissi
 This is an identity. The terms of the first sum are the $f_S$ with $S=S_j$, a union of $j$ sets in balls of radius $d_1+1$. The second sum is $f'$. By Proposition~\ref{balls:mixed} it is at most $(Cr^2)^ne^{-(c_5n-5y)T}\|f\|$. If $\log r\le\frac{c_5}8T$, this is at most $C^ne^{-(\frac34c_5n-5y)T}\|f\|$, and we choose $n$ such that $\frac12c_5n\ge5y+N_1$.
 \end{proof}
 
-\subsection{An empty collar}
+\subsubsection{An empty collar}
 \begin{corollary}\label{balls:collars}
 Let $y>0$ and $N_1\ge1$, and let $n$ be as in Theorem~\ref{balls:main} for $N_1+1$. Let $q>2n$. There are $c,T_0>0$, depending on $q$ too, with the following property. Let $T\ge T_0$ and $\log r\le cT$. Let $B$ be a union of tiles in a ball of radius $r\ge2$ in the row, and let $\mathcal C_1,\dots,\mathcal C_q$ be sets of tiles such that every ball of radius $T^{25}$ meets at most two of them. Let $B_*$ be a finite or infinite union of tiles that contains $B^{T^{25}}$, and let $Q_j=E_{B_*\setminus\mathcal C_j}$. Then for all states $f$
 \[
@@ -1990,7 +2152,8 @@ Since $\|1-Q_j\|\le1$, we may replace $f$ by $E_Bf$, and then by a term $f_S$ of
 All statements of this section hold for $k$ independent copies of the system, with $H_1+\dots+H_k$ in place of $H$ and with the conditional expectations given the spins of all copies on a set. The constants depend on $k$ (Remark~\ref{clu0:copies}).
 
 
-\section{Finite readings in the pure phase}\label{sec:readings0}
+
+\subsection{Finite readings in the pure phase}\label{sec:readings0}
 Lemma~II.2.4 of \cite{PartTwo} says that a bounded part of the lattice acts on distant spins only through finitely many smeared field variables, up to a small error. In \cite[Section~VIII.5]{PartEight} it is proved below the critical temperature with a field. We need it for the plus state without a field. The proof becomes shorter. It needs estimates in regions of bounded size only, and these are uniform in the fields and in the fixed spins outside. So it does not matter that there are two phases. (The compactness that comes from these finitely many readings is needed, together with the propagation estimates, to show that the slow vectors are sums of eigenvectors of $M$. A mass gap and a unique vacuum are not enough for this. Take a generalized free field whose masses have a continuous distribution on an interval $[a,b]$ with $a>0$. It has a unique vacuum and a gap, but its vectors with one particle are not sums of eigenvectors of $M$. For such a field no finite number of readings is enough.)
 
 Lengths are in units of $R=R(\beta)$ lattice steps, $\beta>\beta_c$ is close to $\beta_c$, $\Pp$ is the plus state without a field, and $\Pp_0$ is the free state with the same coupling, that is, the limit of the laws in cubes with a free boundary.
@@ -2027,10 +2190,14 @@ for bounded increasing $f$ and $g$, where $C'$ depends on the geometry only, for
 As in \cite{PartTwo} the threshold for $\mathsf t$ depends on the geometries, on the numbers of copies and on the error $\epsilon$ in the lemma, and the reading and $R_0$ depend on these and on $\mathsf t$. They do not depend on $\beta$.
 
 
-\section{The boosts of a cluster: what changes}\label{sec:boosts0}
+
+\section{Cluster boosts, asymptotic velocities, and slow states}\label{app:boosts}
+\noindent\emph{Conventions:} Lengths are in units of $R=R(\beta)$ lattice steps, $H=H_R$ (or the limit Hamiltonian), and in Appendix~\ref{sec:uses0} the bare symbol $m>0$ denotes the mass gap of the limit theory (see Table~\ref{tab:notation}).
+
+\subsection{The boosts of a cluster: what changes}\label{sec:boosts0}
 Section~II.4 of \cite{PartTwo} puts the lattice rows and the limit theory in one space, and shows that energy, momentum and the generators of the boosts are sums over distant clusters. In the pure phase three things change. Distant regions are close to independent in total variation only, and not for all values of the spins. A vector $e^{-sH}f$ is local up to an error that depends on $s$. And a function of the spins in two distant regions belongs to a function on two copies of the system only if one leaves out a rare event. We show that nothing else changes. By Section~\ref{sec:rare} the rare events do no harm after an application of $e^{-sH}$.
 
-\subsection{What we use}\label{bst:inputs}
+\subsubsection{What we use}\label{bst:inputs}
 Balls and regions lie in the plane, and a region is a union of tiles. For a region $G$ and $\theta\ge1$ let $G_\theta$ be the set of the sites over $G$ with times in $(0,\theta]$. Let $P$ be the law of the plus state, and $Q$ the law of two independent copies of it. If $G,G'$ are disjoint regions, then a pair of assignments on $G_\theta$ and on $G'_\theta$ is a configuration for $P$, and also one for $Q$, with $G_\theta$ in the first copy and $G'_\theta$ in the second one. The distance of two laws is the one in total variation. Fix $\delta_0\in(0,\frac1{45})$. By Section~\ref{sec:clu0} there is $C$ with the following properties. Let $\varrho\ge2$, and let $d\ge(C\log\varrho)^{1/\delta_0}$. Let all regions lie in a ball of radius $C_8\varrho$, $\theta\le3$, and
 \[
  \tau=\tau(d)=\exp\big(-d^{\,9\delta_0}\big).
@@ -2066,7 +2233,7 @@ The same holds for two copies. There $\mathsf A^0$ is the conditional mean given
 by the Cauchy--Schwarz inequality, and $F^\leftarrow$ has the properties of $F$.
 \end{proof}
 
-\subsection{The space for both, and the localization of rotated vectors}
+\subsubsection{The space for both, and the localization of rotated vectors}
 We go through the places in \cite[Section~II.4]{PartTwo} where the model enters.
 \begin{enumerate}[label=(\alph*)]
 \item \emph{The space for both, Lemma~II.4.1.} The spaces are those of \cite[Section~II.4]{PartTwo}. So $\mathcal K$ is the ultraproduct of the spaces $L^2$ of the lattice rows, $\mathcal K^{(k)}$ is the one of the spaces of $k$ independent rows, and the space $\cH$ of the limit theory is a subspace of $\mathcal K$. We have $\cH^{\otimes k}\subset\mathcal K^{\otimes k}\subset\mathcal K^{(k)}$, and $\mathcal K^{(k)}$ is larger than $\mathcal K^{\otimes k}$ in general. The lattice operators act on $\mathcal K$ and on $\mathcal K^{(k)}$, and the Poincar\'e group acts on $\cH$ and on $\cH^{\otimes k}$ only. The number $R$ runs through the values of $R(\beta)$, with one $\beta$ for each of them, and the ultrafilter contains this set. One needs the limit of the lattice fields and its symmetries, that is, Theorem~\ref{pure:limit}, and the readings, that is, Lemma~\ref{read0:readings}, which takes the place of Lemma~II.2.4 in the proof. It holds for all bounded functions of the row, and all bounds for the error in the proof use the second moment of the function only. The mean of the field is not zero. For tests $f$ with support in a fixed bounded set the second moment of $X_R(f)$ is at most a constant times $R^{-3}\sum_{i\in\Z^3}|f(i/R)|^2$. For the field that is constant on the cells of side $\frac1R$, and in the limit, the second moment is at most a constant times the square of the norm of $f$ in $L^2$, by Theorem~\ref{pure:limit}(i) and \eqref{pure:lattice}, as in \cite[Section~VIII.7(a)]{PartEight}. So $e^{-sH}E_B$ is a Hilbert--Schmidt operator with values in $\cH$ for every bounded region $B$ and $s>0$. This holds for all vectors, also for those that belong to the wrong phase in $B$.
@@ -2087,7 +2254,7 @@ $\|e^{\alpha K}w\|^2$ is the integral of $e^{2\alpha\lambda}$ for the spectral m
 \end{proof}
 So for vectors of this kind closeness in norm implies closeness after a rotation by half of the angle.
 
-\subsection{Two clusters}
+\subsubsection{Two clusters}
 \begin{enumerate}[label=(\alph*),resume]
 \item \emph{The map $\mathcal J$.} Let $B$ and $B'$ be regions in the ball of radius $\varrho\ge2$ about $z$ with a distance of at least $d$, where $(C\log\varrho)^{1/\delta_0}\le d\le2\varrho$. Let $B_+\supset B^{c_0d}$ and $B'_+\supset B'^{c_0d}$ be regions in the ball of radius $2\varrho$ about $z$ with a distance of at least $c_0d$ from each other. The vectors below depend on the spins on $B$ and $B'$, and the map $\mathcal J$ reads the spins on $B_+$ and $B'_+$. These may be the $\frac d3$-neighborhoods of $B$ and $B'$, but in the application to grids they are other sets. Let $\mathsf q$ be the density of the law of the row at time $0$ on $B_+\cup B'_+$ under $P$ with respect to its law under $Q$. Let $\mathsf G$ be the event of Section~\ref{clu0:prod} for the sets $B_+$ and $B'_+$, with $c_0d$ in place of $D$, that is,
 \[
@@ -2167,12 +2334,13 @@ Cauchy's formula bounds the derivatives as before: $\|(K^ke^{-sH}\mathcal J-\mat
 In this sense, for a fixed smoothing time and in the ranges of the scales that we use, $H$, $P$ and $K$ are sums over the clusters, up to errors that are smaller than every inverse power of the distance.
 
 
-\section{Velocities and slow states}\label{sec:uses0}
+
+\subsection{Velocities and slow states}\label{sec:uses0}
 Sections~5 and~6 of \cite{PartTwo} construct the asymptotic velocities and show that slow states are particles. They use the model through the results of Sections~3 and~4 there, and at a few places directly. In the pure phase two things are different. First, the errors are of the form $\exp(-d^{\,\mathsf a})$ with a small exponent $\mathsf a$ in place of $e^{-cd}$ and $e^{-c\sqrt d}$. Second, some bounds hold only for vectors of bounded energy, or after an application of $e^{-\tau H}$ with $\tau\ge\frac14$, because an arbitrary function of the spins may be supported by configurations in the wrong phase. We first collect what we use. Then we treat long times, where a new argument is needed. After that we go through the two sections.
 
 We use the spaces and the conventions of \cite{PartTwo}. So $\mathcal K^{(k)}$ is formed from the spaces $L^2(\pi_R^{\otimes k})$ on the lattice, as in Section~II.4. It contains $\cH^{\otimes k}$ and is larger than $\mathcal K^{\otimes k}$, and the operators of the Poincar\'e group act on $\cH^{\otimes k}$. The generator of the boosts in the direction of a Euclidean unit vector $u$ is $K_u$, with $i[H,K_u]=P_u$. We fix an energy bound $y\ge m$ and put $n_0=\lfloor6y/m\rfloor$. From Section~\ref{use:five} on all vectors are orthogonal to the vacuum, unless we say otherwise.
 
-\subsection{What we use}\label{use:facts}
+\subsubsection{What we use}\label{use:facts}
 There is a number $0<\mathsf a\le\frac1{60}$ such that (A) to (H) hold for $r\ge2$ and all $d$ with $d^{\,\mathsf a}\ge C\log r$. All regions are unions of tiles in a ball of radius $r$ in the row, and $C$ may depend on the energy bound $8y$. We write $\varepsilon(d)=C\exp(-d^{\,\mathsf a})$. The bounds in the sections that we quote have larger exponents than $\mathsf a$. So constants and factors like $r^C$ are absorbed here. A vector $v$ is \emph{near} a region $A$, with the error $\eta$, if $\|(1-E_A)v\|\le\eta$. The norms of all vectors in the list are at most one. As in Section~\ref{sec:clu0} a vector is \emph{made from} $u$, if it arises from $u$ by finitely many steps, each of which is a conditional expectation $E_X$ or a multiplication by a function of the spins with absolute value at most one.
 \begin{enumerate}[label=(\Alph*)]
 \item \emph{Locality, for all vectors.} $\|(1-E_{A^d})e^{-\tau H}E_A\|\le\varepsilon(d)$ for $\tau\ge\frac14$. For $F\in\mathcal G_B[a_1,b_1]$ with $b_1\le8y$ and $1\le B\le d^{1/100}$ one has $\|(1-E_{A^d})F(H)E_A\|\le\varepsilon(d)$, where $C$ depends on $a_1$ too. The same holds for $e^{-i\tau H}F(H)$, $|\tau|\le1$. (Proposition~\ref{clu0:smooth} and Corollary~\ref{clu0:ql}. There the exponents are $\frac2{45}$ for $e^{-\tau H}$, and $\frac1{45}$ for $F(H)$ with a factor $B^{-1/2}$. For $B\le d^{1/100}$ this leaves the exponent $\frac1{45}-\frac1{200}=\frac{31}{1800}>\frac1{60}$.)
@@ -2186,7 +2354,7 @@ There is a number $0<\mathsf a\le\frac1{60}$ such that (A) to (H) hold for $r\ge
 \end{enumerate}
 For $n$ regions, or for vectors in $k$ independent copies, the energy bound is the one for the sum of the energies. Then (A) to (F) and (H) hold for $d^{\,\mathsf a}\ge C\log(nkr)$, where $C$ does not depend on $n$ and $k$. (See Remark~\ref{clu0:copies}.) In (G) the constants may depend on $k$. We use it for $k\le n_0$ only, and $n_1$ stands for the largest of the numbers for these $k$. All bounds for norms also hold in one factor of a product, with the other factors as spectators. The compactness in Lemma~II.4.1 is claimed only if every factor is localized, as in \cite{PartTwo}.
 
-\subsection{Long times}
+\subsubsection{Long times}
 Proposition~II.4.4 compares the evolution at a long real time with $e^{-xH}$ for large $x$, and needs errors that are much smaller than $e^{-x}$. They are not available here. We go in steps of length one instead. The point is that the errors of the steps are added and not multiplied.
 
 \begin{lemma}\label{use:propagation}
@@ -2206,7 +2374,7 @@ The operator $\mathsf T$ has norm at most one. By (A) the last term is at most $
 \end{proof}
 Here we need (A) for all vectors, since the $g_q$ do not have bounded energy. If $\|v\|\le q$, then the bounds are $\eta+jq\,\varepsilon(d)$ and $q\,\varepsilon(d')$. In (ii) the two distances have different purposes. The error depends on $d$, which will be a small power of the time. The tails of $v'$ depend on $d'$, which will be a fixed fraction of the radius of the last ball. So $e^{-itH}v$ is close to a vector with much smaller tails, that is, to a state in the sense of \cite{PartTwo}. The bound $E'$ is chosen a little above $E$.
 
-\subsection{The asymptotic velocities, after \cite[Section~II.5]{PartTwo}}\label{use:five}
+\subsubsection{The asymptotic velocities, after \cite[Section~II.5]{PartTwo}}\label{use:five}
 \emph{The exponents.} Let $\mathsf b=\mathsf a/10$. In Section~II.5 a number was called exponentially small if it is at most $Ce^{-ct^{1/20}}$. Here it is so if it is at most $Ce^{-ct^{\mathsf b}}$. In the rest of this section a \emph{state} on a region is a state in the sense of Section~II.5.1, with this new meaning. We take $\delta$ so small that $20\delta\le\mathsf b$. All regions have a radius of at most $t^C$, so for $d\ge t^{c'}$ with a fixed $c'>0$ the condition $d^{\,\mathsf a}\ge C\log r$ holds. The distances that occur are at least $ct^{1/5}$, and $\varepsilon(ct^{1/5-\mathsf b})$ is exponentially small, also with a power of $t$ as a factor, because $\mathsf a(\frac15-\mathsf b)>\mathsf b$. In \eqref{use:smooth} below the integer $s$ is at most $t^{\mathsf b/2}$ in place of $t^{1/60}$:
 \begin{equation}\label{use:smooth}
  v=e^{-sH}w,\qquad w=\varphi(H)e^{sH}v,\qquad\|w\|\le e^{Cs},\qquad1\le s\le t^{\mathsf b/2}.
@@ -2276,7 +2444,7 @@ where $F_2=\one_{\mathcal G}\,\mu_1(\mathcal B\mid\sigma_{U\cup V})+\one_{\mathc
 \item \emph{Lemma~II.5.22, the time reflection, Theorem~II.5.23, Corollary~II.5.24.} No change. The complex conjugation $\Theta$ commutes with the new product maps, since the densities are real.
 \end{enumerate}
 
-\subsection{Slow states, after \cite[Section~II.6]{PartTwo}}\label{use:six}
+\subsubsection{Slow states, after \cite[Section~II.6]{PartTwo}}\label{use:six}
 \emph{Fibers.} In Section~II.6.1 replace the tails $q\,e^{-c_0\sqrt s}$ in the definition of $\mathfrak L_A(q,c_0)$ by $q\exp(-c_0s^{\mathsf a})$. Lemma~II.6.1 remains true. Indeed for $w\in E_{B'}\mathcal K$, $B'$ in a ball of radius $\varrho'$, (H) and the two constants theorem give $\|(1-E_{B'^s})K_ue^{-H}w\|\le C\varrho'^C\exp(-cs^{\mathsf a})\|w\|$ for all $s\ge0$. (For $s^{\mathsf a}<C\log\varrho'$ this is the bound without the projection, if the powers of $\varrho'$ are large enough.) The sums over $k$ and $j$ in the proof converge, since $\|w_{kj}\|\le C(1+k)^C\exp(-cj^{\mathsf a})\|v_k\|$ by (A), and their tails have the form claimed, because $(k+j+s)^{\mathsf a}\le k^{\mathsf a}+j^{\mathsf a}+s^{\mathsf a}$. In the proof of Lemma~II.6.2 the image of the unit ball under $\varphi_*(H)E_{B(0,\rho)}$ is contained in such a set by (A), which holds for all vectors.
 
 \emph{Exponents.} In Section~II.6.2 replace $\kappa=\frac1{100}$ by $\kappa=\frac{\mathsf b}{10}$ and the exponent $\frac1{20}$ by $\mathsf b$. So a cell has a radius of at most $e^{2L^\kappa}$, a number is exponentially small if it is at most $Ce^{-cL^{\mathsf b}}$, and scales $L\le L'\le\exp(L^{\mathsf b})$ are compared. The condition $d^{\,\mathsf a}\ge C\log r$ holds for $r=e^{CL^\kappa}$ and $d\ge L^{1/5}$, because $\frac{\mathsf a}5>\kappa$. The numbers $e^{CL^\kappa}$ of sets of tiles are harmless, as $\kappa<\mathsf b$. We list the places where the exponents enter.
@@ -2292,52 +2460,33 @@ where $F_2=\one_{\mathcal G}\,\mu_1(\mathcal B\mid\sigma_{U\cup V})+\one_{\mathc
 All other steps of the section use the calculus at the scale $L$, the representation of the Poincar\'e group, and the geometry of the configurations. So Theorem~II.6.15 and Corollary~II.6.16 hold for the pure phase.
 
 
-\section{The end of the proof}\label{sec:end0}
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-The following table lists all places in Sections~II.2 to~II.6 of \cite{PartTwo} where the model enters directly. Everything else in these sections is deduced from earlier statements in them, from the representation of the Poincar\'e group, or from the polynomials of Lemma~II.2.3, which do not depend on the model.
-\begin{center}\small
-\begin{tabular}{@{}p{0.47\textwidth}p{0.45\textwidth}@{}}
-\toprule
-Place in \cite{PartTwo} & Here\\
-\midrule
-The limit, its symmetries, the vacuum, the mass gap, also for the lattice row & Theorem~\ref{pure:limit}, Corollary~\ref{pure:gap}\\
-Lemmas~II.2.1 and~II.2.2, for all values of the pins & The first one is false here. A distant sphere of minus spins changes the law inside, whatever its distance is. We do not claim the second one. Lemma~\ref{clu0:vacuum} holds for most pins in the vacuum, and by Corollary~\ref{rare:states} this is enough. The uses of the two lemmas are contained in the rows below\\
-Lemma~II.3.1 & Proposition~\ref{clu0:local} for states, Corollary~\ref{clu0:ql} for all vectors\\
-Proposition~II.3.3, with Lemma~II.3.2 & Corollary~\ref{balls:collars}, with Theorem~\ref{balls:main}\\
-Proposition~II.3.4 & Proposition~\ref{clu0:products}\\
-Lemma~II.2.4 on finite readings & Lemma~\ref{read0:readings}\\
-Section~II.4: Lemma~II.4.1, the map $\mathcal J$, Propositions~II.4.2 and~II.4.3 & Section~\ref{sec:boosts0}\\
-Proposition~II.4.4 & Lemma~\ref{use:propagation}\\
-Section~II.5: small motions, grids, seeds, large velocities, Proposition~II.5.21 & Section~\ref{use:five}\\
-Sections~II.6.1 and~II.6 & Section~\ref{use:six}\\
-The translations in the proof of Lemma~II.6.14 & translations of the lattice or of the limit theory, no change\\
-\bottomrule
-\end{tabular}
-\end{center}
-So the estimates of Sections~II.2 to~II.4 are used only in the forms that are listed here. With these forms, and with the conventions of Section~\ref{sec:uses0}, the results of Sections~II.5 and~II.6 hold for the theory of Theorem~\ref{thm:limit}, in particular Theorems~II.5.23 and~II.6.15 and Corollaries~II.5.24 and~II.6.16. By Theorem~II.6.15 every slow vector is a particle state, and by Theorem~II.5.23 $\cH=\operatorname{Ran}\Omega_+=\operatorname{Ran}\Omega_-$. By Corollary~II.5.24 $M$ has no singular continuous spectrum, and by Corollary~II.6.16 the masses of the particles, counted with multiplicity, accumulate only at sums of at least two of them. It remains to consider the gap. By Theorem~\ref{pure:limit} $\cH\ne\C\Omega$, so by completeness there are particles. Let $m_1$ be the infimum of their masses. All masses are at least $m>0$, so a sum of two of them is at least $2m_1>m_1$. Hence the masses do not accumulate at $m_1$, and $m_1$ is the mass of a particle. A state of two or more particles has a mass of at least $2m_1$. So by completeness $M\ge m_1$ on $\cH\ominus\C\Omega$, and $m=m_1$.
-\end{proof}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
+\bibitem{BrosIagolnitzer} J. Bros and D. Iagolnitzer, \emph{Universality of low-energy scattering in three-dimensional field theory}, Phys. Rev. D \textbf{59} (1999), 081701.
 \bibitem{Caselle} M. Caselle, M. Hasenbusch, P. Provero and K. Zarembo, \emph{Bound states and glueballs in three-dimensional Ising systems}, Nuclear Phys. B \textbf{623} (2002), 474--492.
-\bibitem{DCGR} H. Duminil-Copin, S. Goswami and A. Raoufi, \emph{Exponential decay of truncated correlations for the Ising model in any dimension for all but the critical temperature}, Comm. Math. Phys. \textbf{374} (2020), 891--921.
 \bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492.
-\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field}, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{DCGR} H. Duminil-Copin, S. Goswami and A. Raoufi, \emph{Exponential decay of truncated correlations for the Ising model in any dimension for all but the critical temperature}, Comm. Math. Phys. \textbf{374} (2020), 891--921.
 \bibitem{GJS} J. Glimm, A. Jaffe and T. Spencer, \emph{A convergent expansion about mean field theory}, Ann. Physics \textbf{101} (1976), 610--669.
-\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, Zenodo, \href{https://doi.org/10.5281/zenodo.25438636}{doi:10.5281/zenodo.25438636} (2026).
+\bibitem{LowTemp} D. Goel, \emph{3D Ising Critical Exponents Match Across the Phase Transition, as Widom and Kadanoff Predicted}, version 4, Hexagon \href{https://hexagonmath.org/2612.04100}{2612.04100} \textperiodcentered{} Zenodo, \href{https://doi.org/10.5281/zenodo.25548470}{doi:10.5281/zenodo.25548470} (2026).
 \bibitem{Hot} D. Goel, \emph{3D Ising Field Theory Proven Unique with a Mass Gap Above the Curie Point}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25582076}{doi:10.5281/zenodo.25582076} (2026).
-\bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon 2612.02399v2 (2026).
+\bibitem{PartEight} D. Goel, \emph{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25610560}{doi:10.5281/zenodo.25610560} (2026).
+\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25610864}{doi:10.5281/zenodo.25610864} (2026).
+\bibitem{Goel223} D. Goel, \emph{Particles Proven to Scatter in 3D Ising Field Theory}, version 3, Zenodo, \href{https://doi.org/10.5281/zenodo.25548885}{doi:10.5281/zenodo.25548885} (2026).
+\bibitem{Goel211} D. Goel, \emph{Stable Particles and Scattering States Proven in the 3D Ising Scaling Limit}, version 3, Zenodo, \href{https://doi.org/10.5281/zenodo.25586882}{doi:10.5281/zenodo.25586882} (2026).
+\bibitem{Ordered} D. Goel, \emph{The Spontaneous Magnetization of the 3D Ising Model Vanishes with Exponent $\Delta/(3-E)$}, version 5, Hexagon \href{https://hexagonmath.org/2612.04098}{2612.04098} \textperiodcentered{} Zenodo, \href{https://doi.org/10.5281/zenodo.25549398}{doi:10.5281/zenodo.25549398} (2026).
+\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon \href{https://hexagonmath.org/2612.03280}{2612.03280v1} (2026).
+\bibitem{PartSix} D. Goel, \emph{Two-Dimensional Ising and $\phi^4$ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25610937}{doi:10.5281/zenodo.25610937} (2026).
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field}, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{Huang} T.~C. Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, Hexagon \href{https://hexagonmath.org/2612.02399}{2612.02399v2} (2026).
 \bibitem{Imbrie} J.~Z. Imbrie, \emph{Mass spectrum of the two dimensional $\lambda\phi^4-\frac14\phi^2-\mu\phi$ quantum field model}, Comm. Math. Phys. \textbf{78} (1980), 169--200.
 \bibitem{Koch} H. Koch, \emph{Particles exist in the low temperature $\phi^4_2$ model}, Helv. Phys. Acta \textbf{53} (1980), 429--452.
 \bibitem{LebowitzPfister} J.~L. Lebowitz and C.-E. Pfister, \emph{Surface tension and phase coexistence}, Phys. Rev. Lett. \textbf{46} (1981), 1031--1033.
-\bibitem{LowTemp} D. Goel, \emph{3D Ising Critical Exponents Match Across the Phase Transition, as Widom and Kadanoff Predicted}, version 4, Zenodo, \href{https://doi.org/10.5281/zenodo.25548470}{doi:10.5281/zenodo.25548470} (2026).
-\bibitem{Ordered} D. Goel, \emph{The Spontaneous Magnetization of the 3D Ising Model Vanishes with Exponent $\Delta/(3-E)$}, version 5, Zenodo, \href{https://doi.org/10.5281/zenodo.25549398}{doi:10.5281/zenodo.25549398} (2026).
-\bibitem{PartEight} D. Goel, \emph{A Magnetic Field Leaves Only Particles in the 3D Ising Scaling Limit}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25604669}{doi:10.5281/zenodo.25604669} (2026).
-\bibitem{PartTwo} D. Goel, \emph{Particles Account for Every State at Every Energy in High-Temperature 3D Ising Field Theory}, version 2, Zenodo, \href{https://doi.org/10.5281/zenodo.25599031}{doi:10.5281/zenodo.25599031} (2026).
+\bibitem{Lechner} G. Lechner, \emph{Construction of quantum field theories with factorizing S-matrices}, Comm. Math. Phys. \textbf{277} (2008), 821--860.
 \bibitem{Schor} R.~S. Schor, \emph{The particle structure of $\nu$-dimensional Ising models at low temperatures}, Comm. Math. Phys. \textbf{59} (1978), 213--233.
-\bibitem{Therm} D. Goel, \emph{Thermal critical exponents and hyperscaling proved for 3D Ising magnets}, Hexagon 2612.03280v1 (2026).
+\bibitem{SpencerZirilli} T. Spencer and F. Zirilli, \emph{Scattering states and bound states in $\lambda\mathcal P(\varphi)_2$}, Comm. Math. Phys. \textbf{49} (1976), 1--16.
 \bibitem{WMTB} T.~T. Wu, B.~M. McCoy, C.~A. Tracy and E. Barouch, \emph{Spin-spin correlation functions for the two-dimensional Ising model: exact theory in the scaling region}, Phys. Rev. B \textbf{13} (1976), 316--374.
 \end{thebibliography}
 \end{document}

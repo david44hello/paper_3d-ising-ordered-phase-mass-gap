@@ -1,26 +1,27 @@
 # Ordered 3D Ising Magnets Become a Gapped Quantum Field Theory Made Only of Particles
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-24)  
+**Version:** `v3` (2026-12-25)  
 **Permanent record:** https://mathpreprints.org/LSQHQ.RCZLB  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25610277  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25626609  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25605182
 
 ## Abstract
 
-We consider the nearest-neighbor Ising model on the cubic lattice without a magnetic field, and let the temperature increase to the critical one. We prove that the phase with positive magnetization has a scaling limit. The limit is a relativistic quantum field theory in two space dimensions with one vacuum and a positive mass gap. With the critical normalization of the spins it is unique up to the unit of length and the sign of the field. The phase with negative magnetization gives the same theory with the sign of the field reversed. We also prove asymptotic completeness for it at all energies: each state is a superposition of scattering states of stable particles, and the scattering matrix is unitary. The estimates are uniform in the lattice spacing. The square of the spontaneous magnetization has the size of the critical pair function at the distance where one sees that the temperature is not critical. The truncated pair function decays exponentially beyond this distance. As a consequence the magnetization and the susceptibility of the pure phase are regularly varying functions of T_c − T, with the exponents Δ/(3 − E) and −(3 − 2Δ)/(3 − E), where Δ and E are the scaling dimensions of the spin and of the energy. Before, this was known up to factors that grow more slowly than every power. For completeness the new difficulty is the second phase. A far surface of minus spins changes the state everywhere inside, so the influence of distant spins does not decay for all of their values. We show for each fixed bound on the energy that a state cannot see an event in a bounded region that is rare enough in the vacuum. So it is enough to estimate vacuum probabilities. For the wrong phase in many distant places at once we use two equal copies of the system. Together with our earlier papers this proves completeness for the massive scaling limits of the pure states of the three-dimensional nearest-neighbor Ising model that are constructed there and here: above and below the critical temperature with and without a field, and at the critical temperature with a field.
+Whether the zero-field ordered phases of the nearest-neighbor Ising model on ℤ³ have a gapped scaling limit made only of particles as temperature T approaches the critical temperature T_c from below has remained open. Using the energy-response length scale and critical spin normalization, we prove that the plus phase converges without passing to subsequences to a Euclidean-invariant, reflection-positive field with positive mean whose (2+1)-dimensional relativistic quantum field theory has one vacuum and a mass gap m ∈ (0, ∞); the minus phase reverses the field sign. Near T_c, we prove exponential decay of plus- and minus-phase truncated pair correlations uniformly at that scale, comparability of the correlation length to it, and regular variation as T ↑ T_c of the spontaneous magnetization and pure-phase susceptibility. We prove asymptotic completeness at all energies, with a unitary scattering matrix, a particle of mass m, and mass accumulation only at multi-particle sums. Together with earlier results above T_c at zero field and for nonzero rescaled fields, this proves completeness for the massive scaling limits of all translation-invariant pure states of this model at zero field or nonzero rescaled field.
 
 ## Contents
 
-- `paper/3d_ising_ordered_phase_mass_gap_v2.pdf`: the paper (v2, 82 pages).
-- `paper/3d_ising_ordered_phase_mass_gap_v2.tex`: its LaTeX source.
+- `paper/3d_ising_ordered_phase_mass_gap_v3.pdf`: the paper (v3, 85 pages).
+- `paper/3d_ising_ordered_phase_mass_gap_v3.tex`: its LaTeX source.
+- `figures/fig1_phase_diagram.pdf`, `figures/fig2_mass_spectrum.pdf`: vector figures for the LaTeX source.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`, `figures/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
