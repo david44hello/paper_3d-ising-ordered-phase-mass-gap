@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "IsingOrderedGap",
+  "theorem_names": [
+    "IsingOrderedGap.ordered_limit",
+    "IsingOrderedGap.pure_lattice"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,44 @@
+Ordered phase of the three-dimensional Ising model
+Copyright (C) Dave Goel 2026--now.
+
+Earlier source and modification notices
+
+This distribution incorporates material from the earlier work
+https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/tree/v2.02/lean
+Revision c90f98621d901e8fbc79f7bc051f1bdaf75815fc
+Copyright (C) Dave Goel 2026--now.
+The earlier material retains the Apache License 2.0 terms. A copy of
+the full license is included in LICENSES/Apache-2.0.txt.
+
+In the following list the destinations are relative to lean/IsingOrderedGap
+and the sources are relative to lean/IsingMag in that revision.
+
+* Proofs/Ising/ adapts the corresponding Lattice/ modules. Imports,
+  namespaces and references have been adjusted. Finite.lean also uses
+  the spin mean from Objects.lean. FieldHilbert.lean combines material
+  from FieldMaps.lean and FieldHilbert.lean with the new assembly.
+* Defs/Core.lean adapts Definitions.lean to the ordered phase.
+* Proofs/FieldConstruction.lean adapts material from Lattice/Objects.lean.
+* Proofs/Sec3_LatticeBridge.lean adapts the lattice estimates and limit
+  arguments from Lattice/Riemann.lean, Tightness.lean, ReflectionPositive.lean,
+  SmearCovariance.lean, SpinSumCovariance.lean, SpinSum.lean, FieldMaps.lean
+  and SmearBounds.lean.
+* Proofs/AppA2_OrderPropA14.lean and Proofs/AppB_B3Switch.lean also
+  contain arguments corresponding to Lattice/Flip.lean and
+  Lattice/Griffiths.lean, respectively.
+
+Other adaptations within this project
+
+The following files retain any earlier grants for their source material.
+The reservation for new work in LICENSE does not alter those grants.
+
+* Proofs/AppA_B4JoinOne.lean and AppA_B4JoinTwo.lean adapt the joining
+  arguments in AppA_Full.lean. AppA_B4Progression.lean adapts the scales
+  in AppA_JoiningTools.lean. AppA_B4Visit.lean adapts the visit estimate
+  in RandomCurrentMeet.lean.
+* Proofs/LowTempInfrared.lean adapts fields from Defs/Inputs.lean to use
+  the axial infrared estimate with the local susceptibility sum.
+* Proofs/AppB_TiltBox.lean and AppB_TerminalShell.lean adapt the finite
+  box estimates and conditional pin-mass comparison in AppB_TiltPropB7.lean.
+  The lattice input replaces a comparison on general exterior graphs.
+  The two main proofs omit the separate lattice row-transfer assumption.
