@@ -1,9 +1,9 @@
 # Ordered 3D Ising Magnets Become a Gapped Quantum Field Theory Made Only of Particles
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v3` (2026-12-25)  
+**Version:** `v4` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/LSQHQ.RCZLB  
-**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25626609  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25700544  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25605182
 
 ## Abstract
@@ -22,9 +22,9 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_3d-isi
 
 ## Contents
 
-- `paper/3d_ising_ordered_phase_mass_gap_v3.pdf`: the paper (v3, 85 pages).
-- `paper/3d_ising_ordered_phase_mass_gap_v3.tex`: its LaTeX source.
-- `figures/fig1_phase_diagram.pdf`, `figures/fig2_mass_spectrum.pdf`: vector figures for the LaTeX source.
+- `paper/3d_ising_ordered_phase_mass_gap_v4.pdf`: the paper (v4, 85 pages).
+- `paper/3d_ising_ordered_phase_mass_gap_v4.tex`: its LaTeX source.
+- `paper/figures/fig1_phase_diagram.pdf`, `paper/figures/fig2_mass_spectrum.pdf` (and `figures/`): vector figures for the LaTeX source.
 - `lean/`: the partial Lean 4 formalization covering Theorems 1.1 and 1.2 (see [`lean/README.md`](lean/README.md)).
 - `LICENSE`, `NOTICE`, `LICENSES/Apache-2.0.txt`: licensing terms and notices.
 - `SHA256SUMS`: checksums of the files.
